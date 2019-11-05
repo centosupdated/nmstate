@@ -1,0 +1,41 @@
+From 10688dead995231478001f333672cf6df598c042 Mon Sep 17 00:00:00 2001
+From: Gris Ge <fge@redhat.com>
+Date: Thu, 15 Aug 2019 14:44:22 +0800
+Subject: [PATCH] nm: Increase main loop timeout
+
+Increase the mainloop timeout from 20 seconds to 35 seconds.
+
+When creating new bridge with ipv6 enabled, the bridge activation will
+wait on link up which require 30 seconds for STP to add first interface
+to the bridge.
+
+Signed-off-by: Gris Ge <fge@redhat.com>
+---
+ libnmstate/netapplier.py               |  4 +++-
+ 1 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/libnmstate/netapplier.py b/libnmstate/netapplier.py
+index cad148c..a35610b 100644
+--- a/libnmstate/netapplier.py
++++ b/libnmstate/netapplier.py
+@@ -38,6 +38,8 @@ from libnmstate.error import NmstatePermissionError
+ from libnmstate.error import NmstateValueError
+ from libnmstate.nm import nmclient
+ 
++MAINLOOP_TIMEOUT = 35
++
+ 
+ def apply(desired_state, verify_change=True, commit=True, rollback_timeout=60):
+     """
+@@ -200,7 +202,7 @@ def _verify_change(desired_state):
+ def _setup_providers():
+     mainloop = nmclient.mainloop()
+     yield
+-    success = mainloop.run(timeout=20)
++    success = mainloop.run(timeout=MAINLOOP_TIMEOUT)
+     if not success:
+         nmclient.mainloop(refresh=True)
+         raise NmstateLibnmError(
+-- 
+2.22.1
+

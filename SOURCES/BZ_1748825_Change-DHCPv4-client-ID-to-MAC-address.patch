@@ -1,0 +1,28 @@
+From 71a9406c8bd1014d19ab82507e7a29d1265c9111 Mon Sep 17 00:00:00 2001
+From: Gris Ge <fge@redhat.com>
+Date: Thu, 5 Sep 2019 15:53:55 +0800
+Subject: [PATCH 1/2] nm/ipv4: Change DHCPv4 client ID to MAC address.
+
+Set DHCPv4 client ID to MAC address to make sure interface get the
+same IPv4 address always.
+
+Signed-off-by: Gris Ge <fge@redhat.com>
+---
+ libnmstate/nm/ipv4.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/libnmstate/nm/ipv4.py b/libnmstate/nm/ipv4.py
+index 282038b..3fea66a 100644
+--- a/libnmstate/nm/ipv4.py
++++ b/libnmstate/nm/ipv4.py
+@@ -47,6 +47,7 @@ def create_setting(config, base_con_profile):
+     if not setting_ipv4:
+         setting_ipv4 = nmclient.NM.SettingIP4Config.new()
+ 
++    setting_ipv4.props.dhcp_client_id = 'mac'
+     setting_ipv4.props.method = nmclient.NM.SETTING_IP4_CONFIG_METHOD_DISABLED
+     if config and config.get(InterfaceIPv4.ENABLED):
+         if config.get(InterfaceIPv4.DHCP):
+-- 
+2.23.0
+
