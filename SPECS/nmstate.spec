@@ -3,24 +3,14 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        0.0.8
-Release:        15%{?dist}
+Version:        0.1.3
+Release:        1%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        gpgkey-F7910D93CA83D77348595C0E899014C0463C12BB.gpg
-Patch1:         BZ_1738101-Exclude-ipv6-changes-from-reapply.patch
-Patch2:         BZ_1740554_rollback_to_ipv6_disabled.patch
-Patch3:         BZ_1740584-Ignore-not-active-failure-when-deactivate.patch
-Patch4:         BZ_1741049_vlan_interface_should_activated_after_base.patch
-Patch5:         BZ_1740125_Increase-main-loop-timeout.patch
-Patch6:         BZ_1741440_Fix_Activation_Race_of_Slave.patch
-Patch7:         BZ_1749314_Prioritize-master-interfaces-activaction.patch
-Patch8:         BZ_1748825_Change-DHCPv4-client-ID-to-MAC-address.patch
-Patch9:         BZ_1748825_Enforce-IPv6-RA-and-DHCPv6-address-base-on-MAC.patch
-Patch10:        BZ_1749632_Detach-slaves-without-deleting-them.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -62,6 +52,7 @@ gpgv2 --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
 %files
 %doc README.md
 %doc examples/
+%{_mandir}/man8/nmstatectl.8*
 %{python3_sitelib}/nmstatectl
 %{_bindir}/nmstatectl
 
@@ -71,6 +62,24 @@ gpgv2 --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{srcname}-*.egg-info/
 
 %changelog
+* Wed Jan 08 2020 Gris Ge <fge@redhat.com> - 0.1.3-1
+- Upgrade to 0.1.3.
+
+* Tue Jan 07 2020 Gris Ge <fge@redhat.com> - 0.1.2-2
+- Ignore unknown or unmanaged interface. RHBZ #1786934
+
+* Mon Dec 09 2019 Gris Ge <fge@redhat.com> - 0.1.2-1
+- Upgrade to 0.1.2.
+
+* Mon Dec 02 2019 Gris Ge <fge@redhat.com> - 0.1.1-5
+- Fix problem found by CI gating.
+
+* Mon Dec 02 2019 Gris Ge <fge@redhat.com> - 0.1.1-2
+- Bump dist number as CNV took the 0.1.1-1.
+
+* Mon Dec 02 2019 Gris Ge <fge@redhat.com> - 0.1.1-1
+- Upgrade to nmstate 0.1.1.
+
 * Tue Sep 10 2019 Gris Ge <fge@redhat.com> - 0.0.8-15
 - Detach slaves without deleting them: RHBZ #1749632
 
