@@ -3,19 +3,14 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        0.2.6
-Release:        6%{?dist}
+Version:        0.3.0
+Release:        1%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
-Source2:        gpgkey-F7910D93CA83D77348595C0E899014C0463C12BB.gpg
-Patch1:         BZ_1806249-ActiveConnection-Handle-uninitialized-device.patch
-Patch2:         BZ_1809330-Bond-mode-change.patch
-Patch3:         BZ_1809330-Fix-bond-regression.patch
-Patch4:         BZ_1815112-Support-static-dns-on-DHCP.patch
-Patch5:         BZ_1816043_Support_3_nameserver.patch
+Source2:        nmstate.gpg
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -32,7 +27,7 @@ provider support on the southbound.
 
 %package -n python3-%{libname}
 Summary:        nmstate Python 3 API library
-Requires:       NetworkManager-libnm >= 1:1.22
+Requires:       NetworkManager-libnm >= 1:1.22.10
 # Use Recommends for NetworkManager because only access to NM DBus is required,
 # but NM could be running on a different host
 Recommends:     NetworkManager
@@ -48,7 +43,8 @@ Suggests:       NetworkManager-team
 This package contains the Python 3 library for nmstate.
 
 %prep
-gpgv2 --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
+gpg2 --import --import-options import-export,import-minimal %{SOURCE2} > ./gpgkey-mantainers.gpg
+gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %autosetup -p1
 
 %build
@@ -70,6 +66,14 @@ gpgv2 --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{srcname}-*.egg-info/
 
 %changelog
+* Wed May 13 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.0-1
+- Upgrade to 0.3.0
+- Sync. up with upstream spec file.
+- Update signature verification.
+
+* Tue Mar 31 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.9-1
+- Upgrade to 0.2.9
+
 * Wed Mar 25 2020 Gris Ge <fge@redhat.com> - 0.2.6-6
 - Support 3+ DNS name server(IPv4 only or IPv6 only). RHBZ #1816043
 
