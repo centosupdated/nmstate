@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        0.2.6
-Release:        6%{?dist}
+Release:        13%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -16,6 +16,10 @@ Patch2:         BZ_1809330-Bond-mode-change.patch
 Patch3:         BZ_1809330-Fix-bond-regression.patch
 Patch4:         BZ_1815112-Support-static-dns-on-DHCP.patch
 Patch5:         BZ_1816043_Support_3_nameserver.patch
+Patch6:         BZ_1817477-retry-verification-after-failing.patch
+Patch7:         BZ_1817466-use-kernel-runtime-bridge-status.patch
+Patch8:         BZ_1817478-allow-missing-arp-ip-target-if-arp-interval-is-disabled.patch
+Patch9:         BZ_1819738-Don-t-merge-bond-options-when-bond-mode-changed.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -70,6 +74,27 @@ gpgv2 --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{srcname}-*.egg-info/
 
 %changelog
+* Thu Apr 09 2020 Gris Ge <fge@redhat.com> - 0.2.6-13
+- Don't merge bond option when mode changed. RHBZ #1819738
+
+* Thu Apr 09 2020 Gris Ge <fge@redhat.com> - 0.2.6-12
+- Rebuild due to failure of RCM tagging system.
+
+* Wed Apr 01 2020 Gris Ge <fge@redhat.com> - 0.2.6-11
+- Rebuild due to failure of RCM tagging system.
+
+* Wed Apr 01 2020 Gris Ge <fge@redhat.com> - 0.2.6-10
+- Dump the build number for z-stream.
+
+* Fri Mar 27 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.6-9
+- Allow missing arp_ip_target when ARP monitoring is disabled. RHBZ #1817478
+
+* Fri Mar 27 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.6-8
+- Fix missing linux bridge slaves reporting. RHBZ #1817466
+
+* Fri Mar 27 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.6-7
+- Fix verification errors due to outdated values. RHBZ #1817477
+
 * Wed Mar 25 2020 Gris Ge <fge@redhat.com> - 0.2.6-6
 - Support 3+ DNS name server(IPv4 only or IPv6 only). RHBZ #1816043
 
