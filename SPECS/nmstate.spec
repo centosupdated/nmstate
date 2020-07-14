@@ -3,14 +3,15 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        0.3.0
-Release:        1%{?dist}
+Version:        0.3.3
+Release:        2%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
-Source2:        nmstate.gpg
+Source2:        https://www.nmstate.io/nmstate.gpg
+Patch1:         BZ_1850698-dns-fix-remove-dns-config.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -27,7 +28,7 @@ provider support on the southbound.
 
 %package -n python3-%{libname}
 Summary:        nmstate Python 3 API library
-Requires:       NetworkManager-libnm >= 1:1.22.10
+Requires:       NetworkManager-libnm >= 1:1.22.16
 # Use Recommends for NetworkManager because only access to NM DBus is required,
 # but NM could be running on a different host
 Recommends:     NetworkManager
@@ -38,9 +39,18 @@ Recommends:     NetworkManager-config-server
 Suggests:       NetworkManager-ovs
 Suggests:       NetworkManager-team
 
+%package -n nmstate-plugin-ovsdb
+Summary:        nmstate plugin for OVS database manipulation
+Requires:       python3-%{libname} = %{?epoch:%{epoch}:}%{version}-%{release}
+# The python-openvswitch rpm pacakge is not in the same repo with nmstate,
+# hence state it as Recommends, no requires.
+Recommends:     python3dist(ovs)
 
 %description -n python3-%{libname}
 This package contains the Python 3 library for nmstate.
+
+%description -n nmstate-plugin-ovsdb
+This package contains the nmstate plugin for OVS database manipulation.
 
 %prep
 gpg2 --import --import-options import-export,import-minimal %{SOURCE2} > ./gpgkey-mantainers.gpg
@@ -64,8 +74,42 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %license LICENSE
 %{python3_sitelib}/%{libname}
 %{python3_sitelib}/%{srcname}-*.egg-info/
+%exclude %{python3_sitelib}/%{libname}/plugins/nmstate_plugin_*
+%exclude %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_*
+
+%files -n nmstate-plugin-ovsdb
+%{python3_sitelib}/%{libname}/plugins/nmstate_plugin_ovsdb*
+%{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Mon Jul 06 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.3-2
+- Fix bug 1850698
+
+* Thu Jul 02 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.3-1
+- Upgrade to 0.3.3
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-6
+- Improve performance by remove unneeded calls. RHBZ#1820009
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-5
+- Sort the pretty state with priority. RHBZ#1806474
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-4
+- Canonicalize IP address. RHBZ#1816612
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-3
+- Improve VLAN MTU error message. RHBZ#1788763
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-2
+- Fix bug 1850698
+
+* Mon Jun 15 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.2-1
+- Upgrade to 0.3.2
+- Sync. up with upstream spec file
+
+* Thu Jun 11 2020 Gris Ge <fge@redhat.com> - 0.3.1-1
+- Upgrade to 0.3.1
+
 * Wed May 13 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.0-1
 - Upgrade to 0.3.0
 - Sync. up with upstream spec file.
