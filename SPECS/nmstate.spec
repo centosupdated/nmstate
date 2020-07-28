@@ -3,14 +3,20 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        0.2.0
-Release:        2%{?dist}
+Version:        0.3.2
+Release:        6%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
-Source2:        gpgkey-F7910D93CA83D77348595C0E899014C0463C12BB.gpg
+Source2:        https://www.nmstate.io/nmstate.gpg
+Patch1:         BZ_1850698-Fix-remove-dns-config.patch
+Patch2:         BZ_1788763_improve_vlan_mtu_error_message.patch
+Patch3:         BZ_1816612_canonicalize-IP-address.patch
+Patch4:         BZ_1806474-sort-pretty-state-with-priority.patch
+Patch5:         BZ_1820009_remove_duplicate_call_of_is_ovs_running.patch
+Patch6:         BZ_1820009_only_reapply_if_activated.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -27,21 +33,33 @@ provider support on the southbound.
 
 %package -n python3-%{libname}
 Summary:        nmstate Python 3 API library
-Requires:       NetworkManager-libnm
+Requires:       NetworkManager-libnm >= 1:1.22.16
 # Use Recommends for NetworkManager because only access to NM DBus is required,
 # but NM could be running on a different host
 Recommends:     NetworkManager
 # Avoid automatically generated profiles
 Recommends:     NetworkManager-config-server
-# Use Suggests for NetworkManager-ovs since it is only required for OVS support
+# Use Suggests for NetworkManager-ovs and NetworkManager-team since it is only
+# required for OVS and team support
 Suggests:       NetworkManager-ovs
+Suggests:       NetworkManager-team
 
+%package -n nmstate-plugin-ovsdb
+Summary:        nmstate plugin for OVS database manipulation
+Requires:       python3-%{libname} = %{?epoch:%{epoch}:}%{version}-%{release}
+# The python-openvswitch rpm pacakge is not in the same repo with nmstate,
+# hence state it as Recommends, no requires.
+Recommends:     python3dist(ovs)
 
 %description -n python3-%{libname}
 This package contains the Python 3 library for nmstate.
 
+%description -n nmstate-plugin-ovsdb
+This package contains the nmstate plugin for OVS database manipulation.
+
 %prep
-gpgv2 --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
+gpg2 --import --import-options import-export,import-minimal %{SOURCE2} > ./gpgkey-mantainers.gpg
+gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %autosetup -p1
 
 %build
@@ -61,8 +79,83 @@ gpgv2 --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
 %license LICENSE
 %{python3_sitelib}/%{libname}
 %{python3_sitelib}/%{srcname}-*.egg-info/
+%exclude %{python3_sitelib}/%{libname}/plugins/nmstate_plugin_*
+%exclude %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_*
+
+%files -n nmstate-plugin-ovsdb
+%{python3_sitelib}/%{libname}/plugins/nmstate_plugin_ovsdb*
+%{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-6
+- Improve performance by remove unneeded calls. RHBZ#1820009
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-5
+- Sort the pretty state with priority. RHBZ#1806474
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-4
+- Canonicalize IP address. RHBZ#1816612
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-3
+- Improve VLAN MTU error message. RHBZ#1788763
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-2
+- Fix bug 1850698
+
+* Mon Jun 15 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.2-1
+- Upgrade to 0.3.2
+- Sync. up with upstream spec file
+
+* Thu Jun 11 2020 Gris Ge <fge@redhat.com> - 0.3.1-1
+- Upgrade to 0.3.1
+
+* Wed May 13 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.0-1
+- Upgrade to 0.3.0
+- Sync. up with upstream spec file.
+- Update signature verification.
+
+* Tue Mar 31 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.9-1
+- Upgrade to 0.2.9
+
+* Wed Mar 25 2020 Gris Ge <fge@redhat.com> - 0.2.6-6
+- Support 3+ DNS name server(IPv4 only or IPv6 only). RHBZ #1816043
+
+* Fri Mar 20 2020 Gris Ge <fge@redhat.com> - 0.2.6-5
+- Support static DNS with DHCP. RHBZ #1815112
+
+* Thu Mar 12 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.6-4.8
+- Fix bond mac and options regression. RHBZ #1809330
+
+* Mon Mar 09 2020 Gris Ge <fge@redhat.com> - 0.2.6-3.8
+- Fix change bond mode. RHBZ #1809330
+
+* Mon Mar 02 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.6-2.7
+- Fix cmd stuck when trying to create ovs-bond. RHBZ #1806249.
+
+* Tue Feb 25 2020 Gris Ge <fge@redhat.com> - 0.2.6-1
+- Upgrade to 0.2.6
+
+* Thu Feb 20 2020 Gris Ge <fge@redhat.com> - 0.2.5-1
+- Upgrade to 0.2.5
+
+* Thu Feb 13 2020 Gris Ge <fge@redhat.com> - 0.2.4-2
+- Fix failure when editing existing OVS interface. RHBZ #1786935
+
+* Thu Feb 13 2020 Gris Ge <fge@redhat.com> - 0.2.4-1
+- Upgrade to 0.2.4
+
+* Wed Feb 05 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.3-1
+- Upgrade to 0.2.3
+
+* Tue Feb 04 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.2-3
+- Fix the incorrect source
+
+* Tue Feb 04 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.2-2
+- Upgrade to 0.2.2
+
+* Wed Jan 22 2020 Gris Ge <fge@redhat.com> - 0.2.0-3.1
+- Fix the memeory leak of NM.Client. RHBZ #1784707
+
 * Mon Dec 02 2019 Gris Ge <fge@redhat.com> - 0.2.0-2
 - Fix the incorrect source tarbal.
 
