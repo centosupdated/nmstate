@@ -4,13 +4,15 @@
 
 Name:           nmstate
 Version:        0.3.4
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
+Patch1:         BZ_1858762-hide_ovs_patch_port_mtu.patch
+Patch2:         BZ_1861263-handle-external-managed-interface.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -81,6 +83,12 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Tue Jul 28 2020 Gris Ge <fge@redhat.com> - 0.3.4-3
+- Add support NetworkManaged exteranl managed interface. RHBZ#1861263
+
+* Tue Jul 28 2020 Gris Ge <fge@redhat.com> - 0.3.4-2
+- Hide MTU for OVS patch port. RHBZ#1858762
+
 * Sat Jul 25 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.4-1
 - Upgrade to 0.3.4
 
