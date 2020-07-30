@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        0.3.4
-Release:        3%{?dist}
+Release:        6%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -13,6 +13,7 @@ Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.g
 Source2:        https://www.nmstate.io/nmstate.gpg
 Patch1:         BZ_1858762-hide_ovs_patch_port_mtu.patch
 Patch2:         BZ_1861263-handle-external-managed-interface.patch
+Patch3:         BZ_1861668_ignore_unknown_iface.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -83,6 +84,15 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Wed Jul 29 2020 Gris Ge <fge@redhat.com> - 0.3.4-6
+- New build to retrigger the CI gating.
+
+* Wed Jul 29 2020 Gris Ge <fge@redhat.com> - 0.3.4-5
+- Use new patch. RHBZ#1861668
+
+* Wed Jul 29 2020 Gris Ge <fge@redhat.com> - 0.3.4-4
+- Ignore unknown interface. RHBZ#1861668
+
 * Tue Jul 28 2020 Gris Ge <fge@redhat.com> - 0.3.4-3
 - Add support NetworkManaged exteranl managed interface. RHBZ#1861263
 
