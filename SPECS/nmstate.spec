@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        0.3.4
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -14,6 +14,7 @@ Source2:        https://www.nmstate.io/nmstate.gpg
 Patch1:         BZ_1858762-hide_ovs_patch_port_mtu.patch
 Patch2:         BZ_1861263-handle-external-managed-interface.patch
 Patch3:         BZ_1861668_ignore_unknown_iface.patch
+Patch4:         BZ_1862025-remove_existing_profiles.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -84,6 +85,9 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Thu Jul 30 2020 Gris Ge <fge@redhat.com> - 0.3.4-7
+- Remove existing inactivate NM profiles. RHBZ#1862025
+
 * Wed Jul 29 2020 Gris Ge <fge@redhat.com> - 0.3.4-6
 - New build to retrigger the CI gating.
 
