@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        0.3.4
-Release:        7%{?dist}
+Release:        9%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -15,6 +15,8 @@ Patch1:         BZ_1858762-hide_ovs_patch_port_mtu.patch
 Patch2:         BZ_1861263-handle-external-managed-interface.patch
 Patch3:         BZ_1861668_ignore_unknown_iface.patch
 Patch4:         BZ_1862025-remove_existing_profiles.patch
+Patch5:         BZ_1858758-fix_ovs_bond.patch
+Patch6:         BZ_1859844-fix_converting_memory_only.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -85,6 +87,12 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Tue Aug 04 2020 Gris Ge <fge@redhat.com> - 0.3.4-9
+- Fix converting memory only profile to persistent. RHBZ#1859844
+
+* Mon Aug 03 2020 Gris Ge <fge@redhat.com> - 0.3.4-8
+- Fix failure when adding ovs bond to existing bridge. RHBZ#1858758
+
 * Thu Jul 30 2020 Gris Ge <fge@redhat.com> - 0.3.4-7
 - Remove existing inactivate NM profiles. RHBZ#1862025
 
