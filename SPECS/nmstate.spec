@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        0.3.4
-Release:        10%{?dist}
+Release:        12%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -18,6 +18,7 @@ Patch4:         BZ_1862025-remove_existing_profiles.patch
 Patch5:         BZ_1858758-fix_ovs_bond.patch
 Patch6:         BZ_1859844-fix_converting_memory_only.patch
 Patch7:         BZ_1866269-preserve_nm_uuid_in_ovsdb.patch
+Patch8:         BZ_1869345_ovsdb_remove_all_ports.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -88,6 +89,12 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Tue Aug 18 2020 Gris Ge <fge@redhat.com> - 0.3.4-12
+- New patch: OVSDB: Allowing remove all OVS ports. RHBZ#1869345
+
+* Tue Aug 18 2020 Gris Ge <fge@redhat.com> - 0.3.4-11
+- OVSDB: Allowing remove all OVS ports. RHBZ#1869345
+
 * Thu Aug 06 2020 Gris Ge <fge@redhat.com> - 0.3.4-10
 - OVSDB: Preserv old external_ids. RHBZ#1866269
 
