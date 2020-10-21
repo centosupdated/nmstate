@@ -3,22 +3,14 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        0.3.4
-Release:        12%{?dist}
+Version:        0.4.0
+Release:        3%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
-Patch1:         BZ_1858762-hide_ovs_patch_port_mtu.patch
-Patch2:         BZ_1861263-handle-external-managed-interface.patch
-Patch3:         BZ_1861668_ignore_unknown_iface.patch
-Patch4:         BZ_1862025-remove_existing_profiles.patch
-Patch5:         BZ_1858758-fix_ovs_bond.patch
-Patch6:         BZ_1859844-fix_converting_memory_only.patch
-Patch7:         BZ_1866269-preserve_nm_uuid_in_ovsdb.patch
-Patch8:         BZ_1869345_ovsdb_remove_all_ports.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -45,6 +37,8 @@ Recommends:     NetworkManager-config-server
 # required for OVS and team support
 Suggests:       NetworkManager-ovs
 Suggests:       NetworkManager-team
+Requires:       nispor
+Requires:       python3dist(varlink)
 
 %package -n nmstate-plugin-ovsdb
 Summary:        nmstate plugin for OVS database manipulation
@@ -89,6 +83,17 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Tue Oct 20 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.0-3
+- Add nispor as a dependency for CI gating
+
+* Tue Oct 20 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.0-2
+- Rebuild for CI gating
+- Remove old patches from the repository
+
+* Mon Sep 14 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.0-1
+- Upgrade to 0.4.0
+- Sync. up with upstream spec file.
+
 * Tue Aug 18 2020 Gris Ge <fge@redhat.com> - 0.3.4-12
 - New patch: OVSDB: Allowing remove all OVS ports. RHBZ#1869345
 
