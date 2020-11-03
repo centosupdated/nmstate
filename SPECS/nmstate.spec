@@ -3,14 +3,22 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        0.2.10
-Release:        1%{?dist}
+Version:        0.3.4
+Release:        12%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
-Source2:        gpgkey-F7910D93CA83D77348595C0E899014C0463C12BB.gpg
+Source2:        https://www.nmstate.io/nmstate.gpg
+Patch1:         BZ_1858762-hide_ovs_patch_port_mtu.patch
+Patch2:         BZ_1861263-handle-external-managed-interface.patch
+Patch3:         BZ_1861668_ignore_unknown_iface.patch
+Patch4:         BZ_1862025-remove_existing_profiles.patch
+Patch5:         BZ_1858758-fix_ovs_bond.patch
+Patch6:         BZ_1859844-fix_converting_memory_only.patch
+Patch7:         BZ_1866269-preserve_nm_uuid_in_ovsdb.patch
+Patch8:         BZ_1869345_ovsdb_remove_all_ports.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -27,7 +35,7 @@ provider support on the southbound.
 
 %package -n python3-%{libname}
 Summary:        nmstate Python 3 API library
-Requires:       NetworkManager-libnm >= 1:1.22.8
+Requires:       NetworkManager-libnm >= 1:1.26.0
 # Use Recommends for NetworkManager because only access to NM DBus is required,
 # but NM could be running on a different host
 Recommends:     NetworkManager
@@ -38,12 +46,22 @@ Recommends:     NetworkManager-config-server
 Suggests:       NetworkManager-ovs
 Suggests:       NetworkManager-team
 
+%package -n nmstate-plugin-ovsdb
+Summary:        nmstate plugin for OVS database manipulation
+Requires:       python3-%{libname} = %{?epoch:%{epoch}:}%{version}-%{release}
+# The python-openvswitch rpm pacakge is not in the same repo with nmstate,
+# hence state it as Recommends, no requires.
+Recommends:     python3dist(ovs)
 
 %description -n python3-%{libname}
 This package contains the Python 3 library for nmstate.
 
+%description -n nmstate-plugin-ovsdb
+This package contains the nmstate plugin for OVS database manipulation.
+
 %prep
-gpgv2 --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
+gpg2 --import --import-options import-export,import-minimal %{SOURCE2} > ./gpgkey-mantainers.gpg
+gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %autosetup -p1
 
 %build
@@ -63,10 +81,85 @@ gpgv2 --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
 %license LICENSE
 %{python3_sitelib}/%{libname}
 %{python3_sitelib}/%{srcname}-*.egg-info/
+%exclude %{python3_sitelib}/%{libname}/plugins/nmstate_plugin_*
+%exclude %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_*
+
+%files -n nmstate-plugin-ovsdb
+%{python3_sitelib}/%{libname}/plugins/nmstate_plugin_ovsdb*
+%{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
-* Tue Apr 21 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.10-1
-- Upgrade to 0.2.10
+* Tue Aug 18 2020 Gris Ge <fge@redhat.com> - 0.3.4-12
+- New patch: OVSDB: Allowing remove all OVS ports. RHBZ#1869345
+
+* Tue Aug 18 2020 Gris Ge <fge@redhat.com> - 0.3.4-11
+- OVSDB: Allowing remove all OVS ports. RHBZ#1869345
+
+* Thu Aug 06 2020 Gris Ge <fge@redhat.com> - 0.3.4-10
+- OVSDB: Preserv old external_ids. RHBZ#1866269
+
+* Tue Aug 04 2020 Gris Ge <fge@redhat.com> - 0.3.4-9
+- Fix converting memory only profile to persistent. RHBZ#1859844
+
+* Mon Aug 03 2020 Gris Ge <fge@redhat.com> - 0.3.4-8
+- Fix failure when adding ovs bond to existing bridge. RHBZ#1858758
+
+* Thu Jul 30 2020 Gris Ge <fge@redhat.com> - 0.3.4-7
+- Remove existing inactivate NM profiles. RHBZ#1862025
+
+* Wed Jul 29 2020 Gris Ge <fge@redhat.com> - 0.3.4-6
+- New build to retrigger the CI gating.
+
+* Wed Jul 29 2020 Gris Ge <fge@redhat.com> - 0.3.4-5
+- Use new patch. RHBZ#1861668
+
+* Wed Jul 29 2020 Gris Ge <fge@redhat.com> - 0.3.4-4
+- Ignore unknown interface. RHBZ#1861668
+
+* Tue Jul 28 2020 Gris Ge <fge@redhat.com> - 0.3.4-3
+- Add support NetworkManaged exteranl managed interface. RHBZ#1861263
+
+* Tue Jul 28 2020 Gris Ge <fge@redhat.com> - 0.3.4-2
+- Hide MTU for OVS patch port. RHBZ#1858762
+
+* Sat Jul 25 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.4-1
+- Upgrade to 0.3.4
+
+* Fri Jul 24 2020 Gris Ge <fge@redhat.com> - 0.3.3-3
+- Allowing child been marked absent. RHBZ#1859148
+
+* Mon Jul 06 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.3-2
+- Fix bug 1850698
+
+* Thu Jul 02 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.3-1
+- Upgrade to 0.3.3
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-6
+- Improve performance by remove unneeded calls. RHBZ#1820009
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-5
+- Sort the pretty state with priority. RHBZ#1806474
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-4
+- Canonicalize IP address. RHBZ#1816612
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-3
+- Improve VLAN MTU error message. RHBZ#1788763
+
+* Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-2
+- Fix bug 1850698
+
+* Mon Jun 15 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.2-1
+- Upgrade to 0.3.2
+- Sync. up with upstream spec file
+
+* Thu Jun 11 2020 Gris Ge <fge@redhat.com> - 0.3.1-1
+- Upgrade to 0.3.1
+
+* Wed May 13 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.0-1
+- Upgrade to 0.3.0
+- Sync. up with upstream spec file.
+- Update signature verification.
 
 * Tue Mar 31 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.2.9-1
 - Upgrade to 0.2.9
