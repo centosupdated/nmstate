@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        0.3.4
-Release:        12%{?dist}
+Release:        13%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -19,6 +19,7 @@ Patch5:         BZ_1858758-fix_ovs_bond.patch
 Patch6:         BZ_1859844-fix_converting_memory_only.patch
 Patch7:         BZ_1866269-preserve_nm_uuid_in_ovsdb.patch
 Patch8:         BZ_1869345_ovsdb_remove_all_ports.patch
+Patch9:         BZ_1887349-Allow-duplicate-iface-name-in-ovs.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -89,6 +90,9 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Wed Oct 14 2020 Gris Ge <fge@redhat.com> - 0.3.4-13
+- Allowing duplicate interface name of ovs. RHBZ#1887349
+
 * Tue Aug 18 2020 Gris Ge <fge@redhat.com> - 0.3.4-12
 - New patch: OVSDB: Allowing remove all OVS ports. RHBZ#1869345
 
