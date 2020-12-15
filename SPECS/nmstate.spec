@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        0.3.4
-Release:        13%{?dist}
+Release:        15%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -20,6 +20,9 @@ Patch6:         BZ_1859844-fix_converting_memory_only.patch
 Patch7:         BZ_1866269-preserve_nm_uuid_in_ovsdb.patch
 Patch8:         BZ_1869345_ovsdb_remove_all_ports.patch
 Patch9:         BZ_1887349-Allow-duplicate-iface-name-in-ovs.patch
+Patch10:        BZ_1890497-nm-bond-Ignore-ad_actor_system-00-00-00-00-00-00.patch
+Patch11:        BZ_1890497-nm.ipv6-call-clear_routing_rules-when-creating-the-s.patch
+Patch12:        BZ_1901571_do_not_check_ovs_daemon_when_showing.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -90,6 +93,13 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Thu Nov 26 2020 Gris Ge <fge@redhat.com> - 0.3.4-15
+- Fix `libnmstate.show()` in container with OVS bridge. RHBZ#1901571
+
+* Wed Nov 04 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.4-14
+- Ignore bond zero ad_actor_system. RHBZ#1890497
+- Fix clear IPv6 routing rules.
+
 * Wed Oct 14 2020 Gris Ge <fge@redhat.com> - 0.3.4-13
 - Allowing duplicate interface name of ovs. RHBZ#1887349
 
