@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        0.3.4
-Release:        15%{?dist}
+Release:        17%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -23,6 +23,7 @@ Patch9:         BZ_1887349-Allow-duplicate-iface-name-in-ovs.patch
 Patch10:        BZ_1890497-nm-bond-Ignore-ad_actor_system-00-00-00-00-00-00.patch
 Patch11:        BZ_1890497-nm.ipv6-call-clear_routing_rules-when-creating-the-s.patch
 Patch12:        BZ_1901571_do_not_check_ovs_daemon_when_showing.patch
+Patch13:        BZ_1904889-do-not-remove-unmanaged-ovs-bridge.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -93,6 +94,12 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Mon Dec 07 2020 Gris Ge <fge@redhat.com> - 0.3.4-17
+- Rebuild to retrigger the CI gating. RHBZ#1904889
+
+* Mon Dec 07 2020 Gris Ge <fge@redhat.com> - 0.3.4-16
+- Don't remove unmanaged OVS interface. RHBZ#1904889
+
 * Thu Nov 26 2020 Gris Ge <fge@redhat.com> - 0.3.4-15
 - Fix `libnmstate.show()` in container with OVS bridge. RHBZ#1901571
 
