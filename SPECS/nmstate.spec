@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        0.3.4
-Release:        17%{?dist}
+Release:        25%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -24,6 +24,11 @@ Patch10:        BZ_1890497-nm-bond-Ignore-ad_actor_system-00-00-00-00-00-00.patc
 Patch11:        BZ_1890497-nm.ipv6-call-clear_routing_rules-when-creating-the-s.patch
 Patch12:        BZ_1901571_do_not_check_ovs_daemon_when_showing.patch
 Patch13:        BZ_1904889-do-not-remove-unmanaged-ovs-bridge.patch
+Patch14:        BZ_1910193-support-multiple-gateways.patch
+Patch15:        BZ_1908724-sriov-use-verification-retry-to-wait-VF-been-created.patch
+Patch16:        BZ_1916073_better-handling-for-timeout.patch
+Patch17:        BZ_1918712_use_uuid_for_vlan_vxlan_parent.patch
+Patch18:        BZ_1916073_retry_on_failure_when_activate.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -94,6 +99,30 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Fri Feb 05 2021 Gris Ge <fge@redhat.com> - 0.3.4-25
+- Remove patch for fixing the autoconnect on existing profile. RHBZ#1918712
+
+* Thu Feb 04 2021 Gris Ge <fge@redhat.com> - 0.3.4-24
+- New patch fixing activation failure with 1000 interfaces. RHBZ#1916073
+
+* Wed Feb 03 2021 Gris Ge <fge@redhat.com> - 0.3.4-23
+- Enforcing autoconnect on existing profile. RHBZ#1918712
+
+* Fri Jan 22 2021 Gris Ge <fge@redhat.com> - 0.3.4-22
+- Fix creating VLAN/VxLAN over interface also used for OVS. RHBZ#1918712
+
+* Sun Jan 17 2021 Gris Ge <fge@redhat.com> - 0.3.4-21
+- Additional patch for profile deactivation and deletion. RHBZ#1916073
+
+* Thu Jan 14 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.4-20
+- Better handling for timeout on activation. RHBZ#1916073
+
+* Mon Jan 04 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.4-19
+- Use verification retry to wait SR-IOV VF been created. RHBZ#1908724
+
+* Wed Dec 23 2020 Gris Ge <fge@redhat.com> - 0.3.4-18
+- Support multiple gateways. RHBZ#1910193
+
 * Mon Dec 07 2020 Gris Ge <fge@redhat.com> - 0.3.4-17
 - Rebuild to retrigger the CI gating. RHBZ#1904889
 
