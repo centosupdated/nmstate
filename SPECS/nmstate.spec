@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        1.0.2
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -13,7 +13,7 @@ Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.g
 Source2:        https://www.nmstate.io/nmstate.gpg
 Patch1:         BZ_1931751-nmstate-fix-return-code.patch
 Patch2:         BZ_1931355-SRIOV-wait-VF-mount-decrease.patch
-Patch3:         BZ_1932247-nm-Don-t-touch-unmanaged-interface-unless-desired.patch
+Patch3:         BZ_1935710-nm-Don-t-touch-unmanaged-interface-unless-desired.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -86,8 +86,11 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
-* Wed Mar 03 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-5
-- New patch for fixing unmanaged interfaces being managed. RHBZ#1932247
+* Fri Mar 26 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-6
+- Rebuild for RHEL 8.5. RHBZ#1935710
+
+* Fri Mar 26 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-5
+- New patch for fixing unmanaged interfaces being managed. RHBZ#1935710
 
 * Tue Feb 23 2021 Gris Ge <fge@redhat.com> - 1.0.2-4
 - New patch for SRIOV decrease VF amount. RHBZ#1931355
