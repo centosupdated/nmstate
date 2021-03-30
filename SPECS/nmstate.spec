@@ -3,20 +3,14 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        0.3.2
-Release:        6%{?dist}
+Version:        1.0.2
+Release:        1%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
-Patch1:         BZ_1850698-Fix-remove-dns-config.patch
-Patch2:         BZ_1788763_improve_vlan_mtu_error_message.patch
-Patch3:         BZ_1816612_canonicalize-IP-address.patch
-Patch4:         BZ_1806474-sort-pretty-state-with-priority.patch
-Patch5:         BZ_1820009_remove_duplicate_call_of_is_ovs_running.patch
-Patch6:         BZ_1820009_only_reapply_if_activated.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -33,7 +27,7 @@ provider support on the southbound.
 
 %package -n python3-%{libname}
 Summary:        nmstate Python 3 API library
-Requires:       NetworkManager-libnm >= 1:1.22.16
+Requires:       NetworkManager-libnm >= 1:1.26.0
 # Use Recommends for NetworkManager because only access to NM DBus is required,
 # but NM could be running on a different host
 Recommends:     NetworkManager
@@ -43,6 +37,8 @@ Recommends:     NetworkManager-config-server
 # required for OVS and team support
 Suggests:       NetworkManager-ovs
 Suggests:       NetworkManager-team
+Requires:       nispor
+Requires:       python3dist(varlink)
 
 %package -n nmstate-plugin-ovsdb
 Summary:        nmstate plugin for OVS database manipulation
@@ -87,6 +83,92 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Fri Feb 19 2021 Gris Ge <fge@redhat.com> - 1.0.2-1
+- Upgrade to 1.0.2.
+
+* Wed Feb 10 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-0.3
+- Fix sources name
+
+* Wed Feb 10 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-0.2
+- Upgrade to 1.0.2 alpha 2
+
+* Tue Jan 26 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-0.1
+- Upgrade to 1.0.2 alpha 1
+
+* Tue Jan 19 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.1-1
+- Upgrade to 1.0.1. RHBZ#1881287
+
+* Tue Jan 05 2021 Gris Ge <fge@redhat.com> - 1.0.1-0.1
+- Upgrade to 1.0.1 alpha 1
+
+* Tue Dec 08 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.0-1
+- Upgrade to 1.0.0
+
+* Mon Nov 16 2020 Gris Ge <fge@redhat.com> - 1.0.0-0.1
+- Upgrade to 1.0.0 alpha 1
+
+* Wed Oct 28 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.1-2
+- Allow VRF port to hold IP information
+
+* Thu Oct 22 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.1-1
+- Upgrade to 0.4.1
+
+* Tue Oct 20 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.0-3
+- Add nispor as a dependency for CI gating
+
+* Tue Oct 20 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.0-2
+- Rebuild for CI gating
+- Remove old patches from the repository
+
+* Mon Sep 14 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.0-1
+- Upgrade to 0.4.0
+- Sync. up with upstream spec file.
+
+* Tue Aug 18 2020 Gris Ge <fge@redhat.com> - 0.3.4-12
+- New patch: OVSDB: Allowing remove all OVS ports. RHBZ#1869345
+
+* Tue Aug 18 2020 Gris Ge <fge@redhat.com> - 0.3.4-11
+- OVSDB: Allowing remove all OVS ports. RHBZ#1869345
+
+* Thu Aug 06 2020 Gris Ge <fge@redhat.com> - 0.3.4-10
+- OVSDB: Preserv old external_ids. RHBZ#1866269
+
+* Tue Aug 04 2020 Gris Ge <fge@redhat.com> - 0.3.4-9
+- Fix converting memory only profile to persistent. RHBZ#1859844
+
+* Mon Aug 03 2020 Gris Ge <fge@redhat.com> - 0.3.4-8
+- Fix failure when adding ovs bond to existing bridge. RHBZ#1858758
+
+* Thu Jul 30 2020 Gris Ge <fge@redhat.com> - 0.3.4-7
+- Remove existing inactivate NM profiles. RHBZ#1862025
+
+* Wed Jul 29 2020 Gris Ge <fge@redhat.com> - 0.3.4-6
+- New build to retrigger the CI gating.
+
+* Wed Jul 29 2020 Gris Ge <fge@redhat.com> - 0.3.4-5
+- Use new patch. RHBZ#1861668
+
+* Wed Jul 29 2020 Gris Ge <fge@redhat.com> - 0.3.4-4
+- Ignore unknown interface. RHBZ#1861668
+
+* Tue Jul 28 2020 Gris Ge <fge@redhat.com> - 0.3.4-3
+- Add support NetworkManaged exteranl managed interface. RHBZ#1861263
+
+* Tue Jul 28 2020 Gris Ge <fge@redhat.com> - 0.3.4-2
+- Hide MTU for OVS patch port. RHBZ#1858762
+
+* Sat Jul 25 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.4-1
+- Upgrade to 0.3.4
+
+* Fri Jul 24 2020 Gris Ge <fge@redhat.com> - 0.3.3-3
+- Allowing child been marked absent. RHBZ#1859148
+
+* Mon Jul 06 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.3-2
+- Fix bug 1850698
+
+* Thu Jul 02 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.3-1
+- Upgrade to 0.3.3
+
 * Mon Jun 29 2020 Gris Ge <fge@redhat.com> - 0.3.2-6
 - Improve performance by remove unneeded calls. RHBZ#1820009
 
