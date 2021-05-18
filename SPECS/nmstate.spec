@@ -3,39 +3,17 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        0.3.4
-Release:        27%{?dist}
+Version:        1.0.2
+Release:        5%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
-Patch1:         BZ_1858762-hide_ovs_patch_port_mtu.patch
-Patch2:         BZ_1861263-handle-external-managed-interface.patch
-Patch3:         BZ_1861668_ignore_unknown_iface.patch
-Patch4:         BZ_1862025-remove_existing_profiles.patch
-Patch5:         BZ_1858758-fix_ovs_bond.patch
-Patch6:         BZ_1859844-fix_converting_memory_only.patch
-Patch7:         BZ_1866269-preserve_nm_uuid_in_ovsdb.patch
-Patch8:         BZ_1869345_ovsdb_remove_all_ports.patch
-Patch9:         BZ_1887349-Allow-duplicate-iface-name-in-ovs.patch
-Patch10:        BZ_1890497-nm-bond-Ignore-ad_actor_system-00-00-00-00-00-00.patch
-Patch11:        BZ_1890497-nm.ipv6-call-clear_routing_rules-when-creating-the-s.patch
-Patch12:        BZ_1901571_do_not_check_ovs_daemon_when_showing.patch
-Patch13:        BZ_1904889-do-not-remove-unmanaged-ovs-bridge.patch
-Patch14:        BZ_1910193-support-multiple-gateways.patch
-Patch15:        BZ_1908724-sriov-use-verification-retry-to-wait-VF-been-created.patch
-Patch16:        BZ_1916073_better-handling-for-timeout.patch
-Patch17:        BZ_1918712_use_uuid_for_vlan_vxlan_parent.patch
-Patch18:        BZ_1916073_retry_on_failure_when_activate.patch
-Patch19:        BZ_1931290-SRIOV-Remove-VF-interface-when-total-vfs-decrease.patch
-Patch20:        BZ_1931290-SRIOV-Do-not-create-VF-profiles-automatically.patch
-Patch21:        BZ_1931784-SR-IOV-increase-the-verification-timeout-if-SR-IOV.patch
-Patch22:        BZ_1931784-SR-IOV-fail-on-verification-if-total_vfs-does-not-ma.patch
-Patch23:        BZ_1932247-bridge-do-not-bring-up-existing-ports.patch
-Patch24:        BZ_1932247-nm.applier-ignore-not-desired-unmanaged-ifaces.patch
-Patch25:        BZ_1933538-bridge-bond-New-property-Interface.COPY_MAC_FROM.patch
+Patch1:         BZ_1931751-nmstate-fix-return-code.patch
+Patch2:         BZ_1931355-SRIOV-wait-VF-mount-decrease.patch
+Patch3:         BZ_1932247-nm-Don-t-touch-unmanaged-interface-unless-desired.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -62,6 +40,8 @@ Recommends:     NetworkManager-config-server
 # required for OVS and team support
 Suggests:       NetworkManager-ovs
 Suggests:       NetworkManager-team
+Requires:       nispor
+Requires:       python3dist(varlink)
 
 %package -n nmstate-plugin-ovsdb
 Summary:        nmstate plugin for OVS database manipulation
@@ -106,53 +86,58 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
-* Wed Mar 03 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.4-27
-- Introduce `Interface.COPY_MAC_FROM` from bond and bridge. RHBZ#1933538
+* Wed Mar 03 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-5
+- New patch for fixing unmanaged interfaces being managed. RHBZ#1932247
 
-* Wed Mar 03 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.4-26
-- New patch do not activating SR-IOV VFs automatically. RHBZ#1931290
-- New patch fixing Nmstate waits when SR-IOV VFs are decreased. RHBZ#1931784
-- New patch fixing Nmstate activating unmanaged bridge ports. RHBZ#1932247
+* Tue Feb 23 2021 Gris Ge <fge@redhat.com> - 1.0.2-4
+- New patch for SRIOV decrease VF amount. RHBZ#1931355
 
-* Fri Feb 05 2021 Gris Ge <fge@redhat.com> - 0.3.4-25
-- Remove patch for fixing the autoconnect on existing profile. RHBZ#1918712
+* Tue Feb 23 2021 Gris Ge <fge@redhat.com> - 1.0.2-3
+- Fix actiation failure when decrease VF mount on i40e. RHBZ#1931355
 
-* Thu Feb 04 2021 Gris Ge <fge@redhat.com> - 0.3.4-24
-- New patch fixing activation failure with 1000 interfaces. RHBZ#1916073
+* Tue Feb 23 2021 Gris Ge <fge@redhat.com> - 1.0.2-2
+- Fix nmstatectl return code of `set` command. RHBZ#1931751
 
-* Wed Feb 03 2021 Gris Ge <fge@redhat.com> - 0.3.4-23
-- Enforcing autoconnect on existing profile. RHBZ#1918712
+* Fri Feb 19 2021 Gris Ge <fge@redhat.com> - 1.0.2-1
+- Upgrade to 1.0.2.
 
-* Fri Jan 22 2021 Gris Ge <fge@redhat.com> - 0.3.4-22
-- Fix creating VLAN/VxLAN over interface also used for OVS. RHBZ#1918712
+* Wed Feb 10 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-0.3
+- Fix sources name
 
-* Sun Jan 17 2021 Gris Ge <fge@redhat.com> - 0.3.4-21
-- Additional patch for profile deactivation and deletion. RHBZ#1916073
+* Wed Feb 10 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-0.2
+- Upgrade to 1.0.2 alpha 2
 
-* Thu Jan 14 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.4-20
-- Better handling for timeout on activation. RHBZ#1916073
+* Tue Jan 26 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-0.1
+- Upgrade to 1.0.2 alpha 1
 
-* Mon Jan 04 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.4-19
-- Use verification retry to wait SR-IOV VF been created. RHBZ#1908724
+* Tue Jan 19 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.1-1
+- Upgrade to 1.0.1. RHBZ#1881287
 
-* Wed Dec 23 2020 Gris Ge <fge@redhat.com> - 0.3.4-18
-- Support multiple gateways. RHBZ#1910193
+* Tue Jan 05 2021 Gris Ge <fge@redhat.com> - 1.0.1-0.1
+- Upgrade to 1.0.1 alpha 1
 
-* Mon Dec 07 2020 Gris Ge <fge@redhat.com> - 0.3.4-17
-- Rebuild to retrigger the CI gating. RHBZ#1904889
+* Tue Dec 08 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.0-1
+- Upgrade to 1.0.0
 
-* Mon Dec 07 2020 Gris Ge <fge@redhat.com> - 0.3.4-16
-- Don't remove unmanaged OVS interface. RHBZ#1904889
+* Mon Nov 16 2020 Gris Ge <fge@redhat.com> - 1.0.0-0.1
+- Upgrade to 1.0.0 alpha 1
 
-* Thu Nov 26 2020 Gris Ge <fge@redhat.com> - 0.3.4-15
-- Fix `libnmstate.show()` in container with OVS bridge. RHBZ#1901571
+* Wed Oct 28 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.1-2
+- Allow VRF port to hold IP information
 
-* Wed Nov 04 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.3.4-14
-- Ignore bond zero ad_actor_system. RHBZ#1890497
-- Fix clear IPv6 routing rules.
+* Thu Oct 22 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.1-1
+- Upgrade to 0.4.1
 
-* Wed Oct 14 2020 Gris Ge <fge@redhat.com> - 0.3.4-13
-- Allowing duplicate interface name of ovs. RHBZ#1887349
+* Tue Oct 20 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.0-3
+- Add nispor as a dependency for CI gating
+
+* Tue Oct 20 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.0-2
+- Rebuild for CI gating
+- Remove old patches from the repository
+
+* Mon Sep 14 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 0.4.0-1
+- Upgrade to 0.4.0
+- Sync. up with upstream spec file.
 
 * Tue Aug 18 2020 Gris Ge <fge@redhat.com> - 0.3.4-12
 - New patch: OVSDB: Allowing remove all OVS ports. RHBZ#1869345
