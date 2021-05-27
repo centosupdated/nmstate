@@ -3,17 +3,14 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        1.0.2
-Release:        6%{?dist}
+Version:        1.1.0
+Release:        0.1%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
-Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
-Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
+Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha1.tar.gz
+Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha1.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
-Patch1:         BZ_1931751-nmstate-fix-return-code.patch
-Patch2:         BZ_1931355-SRIOV-wait-VF-mount-decrease.patch
-Patch3:         BZ_1935710-nm-Don-t-touch-unmanaged-interface-unless-desired.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -86,6 +83,12 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Wed May 19 2021 Wen Liang <wenliang@redhat.com> - 1.1.0-0.1
+- Upgrade to 1.1.0 alpha1.
+
+* Tue Apr 20 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.3-1
+- Upgrade to 1.0.3. RHBZ#1942458
+
 * Fri Mar 26 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-6
 - Rebuild for RHEL 8.5. RHBZ#1935710
 
