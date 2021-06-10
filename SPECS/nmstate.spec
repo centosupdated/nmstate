@@ -4,12 +4,12 @@
 
 Name:           nmstate
 Version:        1.1.0
-Release:        0.2.alpha2%{?dist}
+Release:        0.3.alpha3%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
-Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha2.tar.gz
-Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha2.tar.gz.asc
+Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha3.tar.gz
+Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha3.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
 BuildArch:      noarch
 BuildRequires:  python3-devel
@@ -83,6 +83,9 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Tue Jun 08 2021 Gris Ge <fge@redhat.com> - 1.1.0-0.3.alpha3
+- Upgrade to 1.1.0 alpha3.
+
 * Mon Jun 07 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.1.0-0.2
 - Upgrade to 1.1.0 alpha2.
 
