@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        1.0.2
-Release:        5%{?dist}
+Release:        11%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -14,6 +14,13 @@ Source2:        https://www.nmstate.io/nmstate.gpg
 Patch1:         BZ_1931751-nmstate-fix-return-code.patch
 Patch2:         BZ_1931355-SRIOV-wait-VF-mount-decrease.patch
 Patch3:         BZ_1932247-nm-Don-t-touch-unmanaged-interface-unless-desired.patch
+Patch4:         BZ_1961914-do-not-use-unmanaged-interface-for-dns.patch
+Patch5:         BZ_1961912-fix-ovs-interface-activation.patch
+Patch6:         BZ_1964439-ovs-Fix-is_ovs_running-in-container-environment.patch
+Patch7:         BZ_1964440-nm-ipv4-Deactivate-profile-when-route-removed.patch
+Patch8:         BZ_1966379_fix_bond_opt_tlb_dynamic_lb.patch
+Patch9:         BZ_1966457_Fix_bond_fail_over_mac.patch
+Patch10:        BZ_1966457_only_validate_desired_bond.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -86,6 +93,24 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Thu Jun 03 2021 Gris Ge <fge@redhat.com> - 1.0.2-11
+- Only validate desired bone interface. RHBZ#1966457
+
+* Tue Jun 01 2021 Gris Ge <fge@redhat.com> - 1.0.2-10
+- Fix bond option fail_over_mac=active. RHBZ#1966457
+
+* Tue Jun 01 2021 Gris Ge <fge@redhat.com> - 1.0.2-9
+- Fix bond option tlb_dynamic_lb. RHBZ#1966379
+
+* Mon May 31 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-8
+- Remove test changes from patches.
+
+* Mon May 31 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-7
+- Fix OVS bugs and route removal bug: RHBZ#1964440 RHBZ#1964439
+
+* Wed May 19 2021 Gris Ge <fge@redhat.com> - 1.0.2-6
+- Fix OVS bugs: RHBZ#1961912 RHBZ#1961913 RHBZ#1961914
+
 * Wed Mar 03 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-5
 - New patch for fixing unmanaged interfaces being managed. RHBZ#1932247
 
