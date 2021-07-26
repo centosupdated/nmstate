@@ -4,13 +4,15 @@
 
 Name:           nmstate
 Version:        1.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
+Patch1:         0001-nmstatectl-fix-long-arguments-support.patch
+Patch2:         0002-nm-ethtool-Preserve-existing-ethtool-settings-when-u.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -85,6 +87,9 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Fri Jul 23 2021 Gris Ge <fge@redhat.com> - 1.1.0-2
+- Preserving existing ethtool settings. RHBZ#1984764
+
 * Thu Jul 15 2021 Gris Ge <fge@redhat.com> - 1.1.0-1
 - Upgrade to 1.1.0.
 
