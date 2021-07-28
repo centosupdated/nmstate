@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        1.1.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -13,6 +13,8 @@ Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.g
 Source2:        https://www.nmstate.io/nmstate.gpg
 Patch1:         0001-nmstatectl-fix-long-arguments-support.patch
 Patch2:         0002-nm-ethtool-Preserve-existing-ethtool-settings-when-u.patch
+Patch3:         0003-ovs-fix-state-ignore-for-ovs-port-when-removing-them.patch
+Patch4:         0004-nispor-fix-show-of-empty-next_hop_address-and-destin.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -87,6 +89,10 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Tue Jul 27 2021 Gris Ge <fge@redhat.com> - 1.1.0-3
+- Fix state=ignore for OVS interface. RHBZ#1944054
+- Fix verification for next hop address 0.0.0.0. RHBZ#1985879
+
 * Fri Jul 23 2021 Gris Ge <fge@redhat.com> - 1.1.0-2
 - Preserving existing ethtool settings. RHBZ#1984764
 

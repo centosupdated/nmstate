@@ -1,7 +1,7 @@
 From 99c7f643bab33a26c317e1b72ca3b8490cb1ea60 Mon Sep 17 00:00:00 2001
 From: Fernando Fernandez Mancera <ffmancera@riseup.net>
 Date: Fri, 16 Jul 2021 08:57:27 +0200
-Subject: [PATCH 1/2] nmstatectl: fix long arguments support
+Subject: [PATCH 1/4] nmstatectl: fix long arguments support
 
 The support for long arguments is broken. This patch is fixing it and
 solving the following errors:

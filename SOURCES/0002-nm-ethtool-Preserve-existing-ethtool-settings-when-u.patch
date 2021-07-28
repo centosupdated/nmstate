@@ -1,7 +1,7 @@
 From b1cb57d1dc4bba6592ba5cfc5c810a2ad19ac941 Mon Sep 17 00:00:00 2001
 From: Gris Ge <fge@redhat.com>
 Date: Thu, 22 Jul 2021 18:40:50 +0800
-Subject: [PATCH 2/2] nm ethtool: Preserve existing ethtool settings when
+Subject: [PATCH 2/4] nm ethtool: Preserve existing ethtool settings when
  undesired
 
 When user does not define ethtool settings in desire state,
