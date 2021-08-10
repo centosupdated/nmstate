@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        1.0.2
-Release:        11%{?dist}
+Release:        14%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -21,6 +21,10 @@ Patch7:         BZ_1964440-nm-ipv4-Deactivate-profile-when-route-removed.patch
 Patch8:         BZ_1966379_fix_bond_opt_tlb_dynamic_lb.patch
 Patch9:         BZ_1966457_Fix_bond_fail_over_mac.patch
 Patch10:        BZ_1966457_only_validate_desired_bond.patch
+Patch11:        BZ_1979220_static_ip_on_ovs_same_name.patch
+Patch12:        BZ_1979515-SR-IOV-Fix-BCM57416-failure-when-creating-VFs.patch
+Patch13:        BZ_1979943-ovs-Regenerate-iface-metadata-after-RouteRule-metada.patch
+Patch14:        BZ_1986285-nispor-fix-show-of-empty-next_hop_address-and-destin.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -93,6 +97,16 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Wed Jul 28 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-14
+- Fix showing routes without next-hop-address or destination. RHBZ#1986285
+
+* Thu Jul 08 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-13
+- Fix SR-IOV BCM57416 failure when creating VFs. RHBZ#1979515
+- Fix applying route rule changes over ovs interface. RHBZ#1979943
+
+* Tue Jul 06 2021 Gris Ge <fge@redhat.com> - 1.0.2-12
+- Fix setting IP on ovs interface sharing the same name with bridge. RHBZ#1979220
+
 * Thu Jun 03 2021 Gris Ge <fge@redhat.com> - 1.0.2-11
 - Only validate desired bone interface. RHBZ#1966457
 
