@@ -3,14 +3,18 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        1.0.2
-Release:        1%{?dist}
+Version:        1.1.0
+Release:        3%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
+Patch1:         0001-nmstatectl-fix-long-arguments-support.patch
+Patch2:         0002-nm-ethtool-Preserve-existing-ethtool-settings-when-u.patch
+Patch3:         0003-ovs-fix-state-ignore-for-ovs-port-when-removing-them.patch
+Patch4:         0004-nispor-fix-show-of-empty-next_hop_address-and-destin.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -68,8 +72,10 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %doc README.md
 %doc examples/
 %{_mandir}/man8/nmstatectl.8*
+%{_mandir}/man8/nmstate-autoconf.8*
 %{python3_sitelib}/nmstatectl
 %{_bindir}/nmstatectl
+%{_bindir}/nmstate-autoconf
 
 %files -n python3-%{libname}
 %license LICENSE
@@ -83,6 +89,55 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Tue Jul 27 2021 Gris Ge <fge@redhat.com> - 1.1.0-3
+- Fix state=ignore for OVS interface. RHBZ#1944054
+- Fix verification for next hop address 0.0.0.0. RHBZ#1985879
+
+* Fri Jul 23 2021 Gris Ge <fge@redhat.com> - 1.1.0-2
+- Preserving existing ethtool settings. RHBZ#1984764
+
+* Thu Jul 15 2021 Gris Ge <fge@redhat.com> - 1.1.0-1
+- Upgrade to 1.1.0.
+
+* Fri Jul 09 2021 Gris Ge <fge@redhat.com> - 1.1.0-0.7.alpha7
+- Upgarde to 1.1.0 alpha7.
+
+* Thu Jul 01 2021 Gris Ge <fge@redhat.com> - 1.1.0-0.6.alpha6
+- Upgrade to 1.1.0 alpha6.
+
+* Mon Jun 21 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.1.0-0.5.alpha4
+- Upgrade to 1.1.0 alpha4.
+
+* Wed Jun 16 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.1.0-0.4.alpha3
+- Rebuild to introduce CI gating tier1 tests. RHBZ#1813357
+
+* Tue Jun 08 2021 Gris Ge <fge@redhat.com> - 1.1.0-0.3.alpha3
+- Upgrade to 1.1.0 alpha3.
+
+* Mon Jun 07 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.1.0-0.2
+- Upgrade to 1.1.0 alpha2.
+
+* Wed May 19 2021 Wen Liang <wenliang@redhat.com> - 1.1.0-0.1
+- Upgrade to 1.1.0 alpha1.
+
+* Tue Apr 20 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.3-1
+- Upgrade to 1.0.3. RHBZ#1942458
+
+* Fri Mar 26 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-6
+- Rebuild for RHEL 8.5. RHBZ#1935710
+
+* Fri Mar 26 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-5
+- New patch for fixing unmanaged interfaces being managed. RHBZ#1935710
+
+* Tue Feb 23 2021 Gris Ge <fge@redhat.com> - 1.0.2-4
+- New patch for SRIOV decrease VF amount. RHBZ#1931355
+
+* Tue Feb 23 2021 Gris Ge <fge@redhat.com> - 1.0.2-3
+- Fix actiation failure when decrease VF mount on i40e. RHBZ#1931355
+
+* Tue Feb 23 2021 Gris Ge <fge@redhat.com> - 1.0.2-2
+- Fix nmstatectl return code of `set` command. RHBZ#1931751
+
 * Fri Feb 19 2021 Gris Ge <fge@redhat.com> - 1.0.2-1
 - Upgrade to 1.0.2.
 
