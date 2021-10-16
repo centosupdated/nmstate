@@ -3,7 +3,7 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        1.1.1
+Version:        1.2.0
 Release:        0.1.alpha1%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
@@ -85,10 +85,13 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Tue Oct 12 2021 Gris Ge <fge@redhat.com> - 1.2.0-0.1.alpha1
+- Upgrade to 1.2.0 alpha1.
+
 * Wed Sep 15 2021 Ana Cabral <acabral@redhat.com> - 1.1.1-0.1.alpha1
 - Upgrade to 1.1.1 alpha1.
-- Canonicalize ipv6 addresses for dns nameservers. RHBZ#1911241 
-- Throw better error when peer is missing for veth interfaces. RHBZ#1973973 
+- Canonicalize ipv6 addresses for dns nameservers. RHBZ#1911241
+- Throw better error when peer is missing for veth interfaces. RHBZ#1973973
 
 * Tue Jul 27 2021 Gris Ge <fge@redhat.com> - 1.1.0-3
 - Fix state=ignore for OVS interface. RHBZ#1944054
