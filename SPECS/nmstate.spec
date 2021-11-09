@@ -3,28 +3,18 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        1.0.2
-Release:        14%{?dist}
+Version:        1.1.0
+Release:        3%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
-Patch1:         BZ_1931751-nmstate-fix-return-code.patch
-Patch2:         BZ_1931355-SRIOV-wait-VF-mount-decrease.patch
-Patch3:         BZ_1932247-nm-Don-t-touch-unmanaged-interface-unless-desired.patch
-Patch4:         BZ_1961914-do-not-use-unmanaged-interface-for-dns.patch
-Patch5:         BZ_1961912-fix-ovs-interface-activation.patch
-Patch6:         BZ_1964439-ovs-Fix-is_ovs_running-in-container-environment.patch
-Patch7:         BZ_1964440-nm-ipv4-Deactivate-profile-when-route-removed.patch
-Patch8:         BZ_1966379_fix_bond_opt_tlb_dynamic_lb.patch
-Patch9:         BZ_1966457_Fix_bond_fail_over_mac.patch
-Patch10:        BZ_1966457_only_validate_desired_bond.patch
-Patch11:        BZ_1979220_static_ip_on_ovs_same_name.patch
-Patch12:        BZ_1979515-SR-IOV-Fix-BCM57416-failure-when-creating-VFs.patch
-Patch13:        BZ_1979943-ovs-Regenerate-iface-metadata-after-RouteRule-metada.patch
-Patch14:        BZ_1986285-nispor-fix-show-of-empty-next_hop_address-and-destin.patch
+Patch1:         0001-nmstatectl-fix-long-arguments-support.patch
+Patch2:         0002-nm-ethtool-Preserve-existing-ethtool-settings-when-u.patch
+Patch3:         0003-ovs-fix-state-ignore-for-ovs-port-when-removing-them.patch
+Patch4:         0004-nispor-fix-show-of-empty-next_hop_address-and-destin.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -82,8 +72,10 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %doc README.md
 %doc examples/
 %{_mandir}/man8/nmstatectl.8*
+%{_mandir}/man8/nmstate-autoconf.8*
 %{python3_sitelib}/nmstatectl
 %{_bindir}/nmstatectl
+%{_bindir}/nmstate-autoconf
 
 %files -n python3-%{libname}
 %license LICENSE
@@ -97,36 +89,45 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
-* Wed Jul 28 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-14
-- Fix showing routes without next-hop-address or destination. RHBZ#1986285
+* Tue Jul 27 2021 Gris Ge <fge@redhat.com> - 1.1.0-3
+- Fix state=ignore for OVS interface. RHBZ#1944054
+- Fix verification for next hop address 0.0.0.0. RHBZ#1985879
 
-* Thu Jul 08 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-13
-- Fix SR-IOV BCM57416 failure when creating VFs. RHBZ#1979515
-- Fix applying route rule changes over ovs interface. RHBZ#1979943
+* Fri Jul 23 2021 Gris Ge <fge@redhat.com> - 1.1.0-2
+- Preserving existing ethtool settings. RHBZ#1984764
 
-* Tue Jul 06 2021 Gris Ge <fge@redhat.com> - 1.0.2-12
-- Fix setting IP on ovs interface sharing the same name with bridge. RHBZ#1979220
+* Thu Jul 15 2021 Gris Ge <fge@redhat.com> - 1.1.0-1
+- Upgrade to 1.1.0.
 
-* Thu Jun 03 2021 Gris Ge <fge@redhat.com> - 1.0.2-11
-- Only validate desired bone interface. RHBZ#1966457
+* Fri Jul 09 2021 Gris Ge <fge@redhat.com> - 1.1.0-0.7.alpha7
+- Upgarde to 1.1.0 alpha7.
 
-* Tue Jun 01 2021 Gris Ge <fge@redhat.com> - 1.0.2-10
-- Fix bond option fail_over_mac=active. RHBZ#1966457
+* Thu Jul 01 2021 Gris Ge <fge@redhat.com> - 1.1.0-0.6.alpha6
+- Upgrade to 1.1.0 alpha6.
 
-* Tue Jun 01 2021 Gris Ge <fge@redhat.com> - 1.0.2-9
-- Fix bond option tlb_dynamic_lb. RHBZ#1966379
+* Mon Jun 21 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.1.0-0.5.alpha4
+- Upgrade to 1.1.0 alpha4.
 
-* Mon May 31 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-8
-- Remove test changes from patches.
+* Wed Jun 16 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.1.0-0.4.alpha3
+- Rebuild to introduce CI gating tier1 tests. RHBZ#1813357
 
-* Mon May 31 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-7
-- Fix OVS bugs and route removal bug: RHBZ#1964440 RHBZ#1964439
+* Tue Jun 08 2021 Gris Ge <fge@redhat.com> - 1.1.0-0.3.alpha3
+- Upgrade to 1.1.0 alpha3.
 
-* Wed May 19 2021 Gris Ge <fge@redhat.com> - 1.0.2-6
-- Fix OVS bugs: RHBZ#1961912 RHBZ#1961913 RHBZ#1961914
+* Mon Jun 07 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.1.0-0.2
+- Upgrade to 1.1.0 alpha2.
 
-* Wed Mar 03 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-5
-- New patch for fixing unmanaged interfaces being managed. RHBZ#1932247
+* Wed May 19 2021 Wen Liang <wenliang@redhat.com> - 1.1.0-0.1
+- Upgrade to 1.1.0 alpha1.
+
+* Tue Apr 20 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.3-1
+- Upgrade to 1.0.3. RHBZ#1942458
+
+* Fri Mar 26 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-6
+- Rebuild for RHEL 8.5. RHBZ#1935710
+
+* Fri Mar 26 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-5
+- New patch for fixing unmanaged interfaces being managed. RHBZ#1935710
 
 * Tue Feb 23 2021 Gris Ge <fge@redhat.com> - 1.0.2-4
 - New patch for SRIOV decrease VF amount. RHBZ#1931355
