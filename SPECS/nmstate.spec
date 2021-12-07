@@ -4,12 +4,12 @@
 
 Name:           nmstate
 Version:        2.0.0
-Release:        0.3.alpha2%{?dist}
+Release:        0.4.alpha3%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
-Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha2.tar.gz
-Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha2.tar.gz.asc
+Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha3.tar.gz
+Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha3.tar.gz.asc
 Source2:        nmstate.gpg
 BuildArch:      noarch
 BuildRequires:  python3-devel
@@ -75,8 +75,10 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %doc README.md
 %doc examples/
 %{_mandir}/man8/nmstatectl.8*
+%{_mandir}/man8/nmstate-autoconf.8*
 %{python3_sitelib}/nmstatectl
 %{_bindir}/nmstatectl
+%{_bindir}/nmstate-autoconf
 
 %files -n python3-%{libname}
 %license LICENSE
@@ -90,6 +92,12 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Thu Sep 23 2021 Ana Cabral <acabral@redhat.com> - 2.0.0-0.4.alpha3
+- Upgrade to 2.0.0 alpha 3. Resolves: RHBZ#1996575
+- Remove connection renaming behaviour. Resolves: RHBZ#1998222
+- Add prefixes to OVS bridges and interfaces connections. Resolves: RHBZ#1998218
+- Improve OVS bridge start with nmstate. Resolves: RHBZ#1660250
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2.0.0-0.3.alpha2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
