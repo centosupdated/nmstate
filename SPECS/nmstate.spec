@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        1.1.0
-Release:        3%{?dist}
+Release:        5%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -15,6 +15,9 @@ Patch1:         0001-nmstatectl-fix-long-arguments-support.patch
 Patch2:         0002-nm-ethtool-Preserve-existing-ethtool-settings-when-u.patch
 Patch3:         0003-ovs-fix-state-ignore-for-ovs-port-when-removing-them.patch
 Patch4:         0004-nispor-fix-show-of-empty-next_hop_address-and-destin.patch
+Patch5:         BZ_2034139-do-not-rename-connection.patch
+Patch6:         BZ_2034139-ovs-remove-ovs-port-prefix.patch
+Patch7:         BZ_2039285-sriov-New-way-to-wait-VF-been-created.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -89,6 +92,12 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Wed Jan 12 2022 Gris Ge <fge@redhat.com> - 1.1.0-5
+- Remove OVS interface postfix. RHBZ#2034139
+
+* Wed Jan 12 2022 Gris Ge <fge@redhat.com> - 1.1.0-4
+- Fix SR-IOV on ixgbe. RHBZ#2039285
+
 * Tue Jul 27 2021 Gris Ge <fge@redhat.com> - 1.1.0-3
 - Fix state=ignore for OVS interface. RHBZ#1944054
 - Fix verification for next hop address 0.0.0.0. RHBZ#1985879
