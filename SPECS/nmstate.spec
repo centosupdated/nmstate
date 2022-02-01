@@ -4,17 +4,19 @@
 
 Name:           nmstate
 Version:        2.0.0
-Release:        0.4.alpha3%{?dist}
+Release:        0.7.alpha6%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
-Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha3.tar.gz
-Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha3.tar.gz.asc
+Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha6.tar.gz
+Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha6.tar.gz.asc
 Source2:        nmstate.gpg
-BuildArch:      noarch
+Source3:        nmstate-rust-vendor-%{version}-alpha6.tar.xz
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
+BuildRequires:  rust-toolset
+BuildRequires:  pkg-config
 Requires:       python3-setuptools
 Requires:       python3-%{libname} = %{?epoch:%{epoch}:}%{version}-%{release}
 
@@ -53,6 +55,21 @@ Recommends:     python3dist(ovs)
 Requires:       python3dist(ovs)
 %endif
 
+%package libs
+Summary:        C binding of nmstate
+License:        ASL 2.0
+
+%package devel
+Summary:        C binding development files of nmstate
+License:        ASL 2.0
+Requires:       nmstate-libs%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+
+%description libs
+This package contains the C binding of nmstate.
+
+%description devel
+This package contains the C binding development files of nmstate.
+
 
 %description -n python3-%{libname}
 This package contains the Python 3 library for Nmstate.
@@ -65,11 +82,32 @@ gpg2 --import --import-options import-export,import-minimal %{SOURCE2} > ./gpgke
 gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %setup -q
 
+pushd rust
+# Source3 is vendored dependencies
+%cargo_prep -V 3
+
+# The cargo_prep will create `.cargo/config` which take precedence over
+# `.cargo/config.toml` shipped by upstream which fix the SONAME of cdylib.
+# To workaround that, merge upstream rustflags into cargo_prep created one.
+_FLAGS=`sed -ne 's/rustflags = "\(.\+\)"/\1/p' .cargo/config.toml`
+sed -i -e "s/rustflags = \[\(.\+\), \]$/rustflags = [\1, \"$_FLAGS\"]/" \
+    .cargo/config
+rm .cargo/config.toml
+
+popd
+
 %build
 %py3_build
 
+pushd rust
+make
+popd
+
 %install
 %py3_install
+pushd rust
+env SKIP_PYTHON_INSTALL=1 PREFIX=%{_prefix} LIBDIR=%{_libdir} %make_install
+popd
 
 %files
 %doc README.md
@@ -79,6 +117,7 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/nmstatectl
 %{_bindir}/nmstatectl
 %{_bindir}/nmstate-autoconf
+%{_bindir}/nmstatectl-rust
 
 %files -n python3-%{libname}
 %license LICENSE
@@ -91,7 +130,36 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/nmstate_plugin_ovsdb*
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
+%files libs
+%license rust/LICENSE
+%{_libdir}/libnmstate.so.*
+
+%files devel
+%license LICENSE
+%{_libdir}/libnmstate.so
+%{_includedir}/nmstate.h
+%{_libdir}/pkgconfig/nmstate.pc
+
+%post libs
+/sbin/ldconfig
+
+%postun libs
+/sbin/ldconfig
+
 %changelog
+* Thu Jan 13 2022 Gris Ge <fge@redhat.com> - 2.0.0-0.7.alpha6
+- Add gating.yaml. RHBZ#1996575
+
+* Wed Jan 12 2022 Gris Ge <fge@redhat.com> - 2.0.0-0.6.alpha6
+- Upgrade to 2.0.0. alpha 6. Resolves: RHBZ#1996575
+
+* Thu Dec 16 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.0.0-0.5.alpha5
+- Upgrade to 2.0.0 alpha 5. Resolves: RHBZ#1996575
+- Fix release number.
+
+* Thu Dec 09 2021 Gris Ge <fge@redhat.com> - 2.0.0-0.1.alpha4
+- Upgrade to 2.0.0 alpha 4. Resolves: RHBZ#1996575
+
 * Thu Sep 23 2021 Ana Cabral <acabral@redhat.com> - 2.0.0-0.4.alpha3
 - Upgrade to 2.0.0 alpha 3. Resolves: RHBZ#1996575
 - Remove connection renaming behaviour. Resolves: RHBZ#1998222
