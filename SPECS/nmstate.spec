@@ -4,14 +4,14 @@
 
 Name:           nmstate
 Version:        2.0.0
-Release:        0.7.alpha6%{?dist}
+Release:        1%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
-Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha6.tar.gz
-Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha6.tar.gz.asc
+Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
+Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        nmstate.gpg
-Source3:        nmstate-rust-vendor-%{version}-alpha6.tar.xz
+Source3:        nmstate-rust-vendor-%{version}.tar.xz
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -147,6 +147,9 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Wed Feb 16 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.0.0-1
+- Upgrade to 2.0.0. RHBZ#1996575
+
 * Thu Jan 13 2022 Gris Ge <fge@redhat.com> - 2.0.0-0.7.alpha6
 - Add gating.yaml. RHBZ#1996575
 
