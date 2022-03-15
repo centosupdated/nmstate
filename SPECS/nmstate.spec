@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        1.1.0
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -18,6 +18,7 @@ Patch4:         0004-nispor-fix-show-of-empty-next_hop_address-and-destin.patch
 Patch5:         BZ_2034139-do-not-rename-connection.patch
 Patch6:         BZ_2034139-ovs-remove-ovs-port-prefix.patch
 Patch7:         BZ_2039285-sriov-New-way-to-wait-VF-been-created.patch
+Patch8:         BZ_2054054-support-multipath-route.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -92,6 +93,9 @@ gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %changelog
+* Thu Feb 10 2022 Gris Ge <fge@redhat.com> - 1.1.0-6
+- Workaround CNV issue by supporting multipath route. RHBZ#2054054
+
 * Wed Jan 12 2022 Gris Ge <fge@redhat.com> - 1.1.0-5
 - Remove OVS interface postfix. RHBZ#2034139
 
