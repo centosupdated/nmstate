@@ -3,15 +3,15 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        1.2.1
-Release:        1%{?dist}
+Version:        1.3.0
+Release:        0.alpha.20220310%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
-Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
-Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
+Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha.20220310.tar.gz
+Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha.20220310.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
-Source3:        nmstate-rust-vendor-%{version}.tar.xz
+Source3:        nmstate-rust-vendor-%{version}-alpha.20220310.tar.xz
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -143,6 +143,9 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Thu Mar 10 2022 Gris Ge <fge@redhat.com> - 1.3.0-0.alpha.20220310
+Upgrade to nmstate-1.3.0-0.alpha.20220310
+
 * Mon Feb 14 2022 Gris Ge <fge@redhat.com> - 1.2.1-1
 - Upgrade to 1.2.1. RHBZ#1996618
 
