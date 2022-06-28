@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        2.0.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -149,6 +149,9 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Wed Jun 15 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.0.0-3
+- Rebuild in order to fix errata product listing. RHBZ#2097241
+
 * Thu Feb 24 2022 Gris Ge <fge@redhat.com> - 2.0.0-2
 - Force python3-libnmstate and nmstate-plugin-ovsdb as noarch. RHBZ#1996575
 
