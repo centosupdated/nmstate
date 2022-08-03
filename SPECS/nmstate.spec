@@ -3,7 +3,7 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        1.3.1
+Version:        1.3.2
 Release:        1%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
@@ -146,6 +146,9 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Tue Aug 02 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.2-1
+- Upgrade to nmstate-1.3.2
+
 * Wed Jul 20 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.1-1
 - Upgrade to nmstate-1.3.1
 
