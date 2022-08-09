@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        2.0.0
-Release:        3%{?dist}
+Release:        5%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -12,6 +12,7 @@ Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.g
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        nmstate.gpg
 Source3:        nmstate-rust-vendor-%{version}.tar.xz
+Patch0:         BZ_2100471-ovs-dpdk-add-support-to-rx-queue-parameter.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -83,11 +84,11 @@ This package contains the nmstate plugin for OVS database manipulation.
 gpg2 --import --import-options import-export,import-minimal %{SOURCE2} > ./gpgkey-mantainers.gpg
 gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %setup -q
+%patch0 -p1
 
 pushd rust
 # Source3 is vendored dependencies
 %cargo_prep -V 3
-
 # The cargo_prep will create `.cargo/config` which take precedence over
 # `.cargo/config.toml` shipped by upstream which fix the SONAME of cdylib.
 # To workaround that, merge upstream rustflags into cargo_prep created one.
@@ -149,6 +150,12 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Fri Jul 22 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.0.0-5
+- Fix missing %patchN macro. RHBZ#2100471
+
+* Fri Jul 08 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.0.0-4
+- Support OVS rx_queue. RHBZ#2100471
+
 * Wed Jun 15 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.0.0-3
 - Rebuild in order to fix errata product listing. RHBZ#2097241
 
