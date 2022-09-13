@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        1.2.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -13,8 +13,9 @@ Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.g
 Source2:        https://www.nmstate.io/nmstate.gpg
 Source3:        nmstate-rust-vendor-%{version}.tar.xz
 Patch0:         BZ_2080530-python-bridge-clear-vlan-filtering-when-set-empty.patch
-Patch1:		BZ_2080528-ovs-Do-not-validate-on-non-desired-interface.patch
+Patch1:         BZ_2080528-ovs-Do-not-validate-on-non-desired-interface.patch
 Patch2:         BZ_2088373-nm-bridge-Fix-multicast_router-option.patch
+Patch3:         BZ_2108632-sriov-Only-verify-SRIOV-VF-when-desired.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -146,6 +147,9 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Thu Jul 14 2022 Gris Ge <fge@redhat.com> - 1.2.1-4
+- Skip verification on SRIOV if not desired. RHBZ#2108632
+
 * Tue May 24 2022 Fernando Fernandez Mancera - 1.2.1-3
 - Fix disable multicast-router for linux bridge. RHBZ#2088373
 
