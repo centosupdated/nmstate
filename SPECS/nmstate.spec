@@ -3,7 +3,7 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        1.2.1
+Version:        1.3.3
 Release:        1%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
@@ -11,7 +11,7 @@ URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
-Source3:        nmstate-rust-vendor-%{version}.tar.xz
+Source3:        %{url}/releases/download/v%{version}/%{srcname}-vendor-%{version}.tar.xz
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -102,7 +102,10 @@ popd
 %install
 %py3_install
 pushd rust
-env SKIP_PYTHON_INSTALL=1 PREFIX=%{_prefix} LIBDIR=%{_libdir} %make_install
+env SKIP_PYTHON_INSTALL=1 \
+   PREFIX=%{_prefix} \
+   LIBDIR=%{_libdir} \
+   %make_install
 popd
 
 %files
@@ -143,6 +146,30 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Mon Aug 15 2022 Gris Ge <fge@redhat.com> - 1.3.3-1
+- Upgrade to nmstate-1.3.3
+
+* Tue Aug 02 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.2-1
+- Upgrade to nmstate-1.3.2
+
+* Wed Jul 20 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.1-1
+- Upgrade to nmstate-1.3.1
+
+* Fri Jul 01 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.1-0.alpha.20220701
+- Upgrade to nmstate-1.3.1-0.alpha.20220701
+
+* Mon Jun 13 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.0-1
+- Upgrade to nmstate-1.3.0-1
+
+* Thu May 05 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.0-0.alpha.20220505
+- Upgrade to nmstate-1.3.0.alpha.20220505
+
+* Thu Apr 07 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.0-0.alpha.20220407
+- Upgrade to nmstate-1.3.0.alpha.20220407
+
+* Thu Mar 10 2022 Gris Ge <fge@redhat.com> - 1.3.0-0.alpha.20220310
+Upgrade to nmstate-1.3.0-0.alpha.20220310
+
 * Mon Feb 14 2022 Gris Ge <fge@redhat.com> - 1.2.1-1
 - Upgrade to 1.2.1. RHBZ#1996618
 
