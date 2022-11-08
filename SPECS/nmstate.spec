@@ -3,19 +3,15 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        1.2.1
-Release:        4%{?dist}
+Version:        1.3.3
+Release:        1%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
 Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
-Source3:        nmstate-rust-vendor-%{version}.tar.xz
-Patch0:         BZ_2080530-python-bridge-clear-vlan-filtering-when-set-empty.patch
-Patch1:         BZ_2080528-ovs-Do-not-validate-on-non-desired-interface.patch
-Patch2:         BZ_2088373-nm-bridge-Fix-multicast_router-option.patch
-Patch3:         BZ_2108632-sriov-Only-verify-SRIOV-VF-when-desired.patch
+Source3:        %{url}/releases/download/v%{version}/%{srcname}-vendor-%{version}.tar.xz
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -106,7 +102,10 @@ popd
 %install
 %py3_install
 pushd rust
-env SKIP_PYTHON_INSTALL=1 PREFIX=%{_prefix} LIBDIR=%{_libdir} %make_install
+env SKIP_PYTHON_INSTALL=1 \
+   PREFIX=%{_prefix} \
+   LIBDIR=%{_libdir} \
+   %make_install
 popd
 
 %files
@@ -147,15 +146,29 @@ popd
 /sbin/ldconfig
 
 %changelog
-* Thu Jul 14 2022 Gris Ge <fge@redhat.com> - 1.2.1-4
-- Skip verification on SRIOV if not desired. RHBZ#2108632
+* Mon Aug 15 2022 Gris Ge <fge@redhat.com> - 1.3.3-1
+- Upgrade to nmstate-1.3.3
 
-* Tue May 24 2022 Fernando Fernandez Mancera - 1.2.1-3
-- Fix disable multicast-router for linux bridge. RHBZ#2088373
+* Tue Aug 02 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.2-1
+- Upgrade to nmstate-1.3.2
 
-* Wed May 04 2022 Fernando Fernandez Mancera - 1.2.1-2
-- Fix ovs vxlan base-iface error. RHBZ#2080528
-- Fix clear linux bridge vlan filtering. RHBZ#2080530
+* Wed Jul 20 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.1-1
+- Upgrade to nmstate-1.3.1
+
+* Fri Jul 01 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.1-0.alpha.20220701
+- Upgrade to nmstate-1.3.1-0.alpha.20220701
+
+* Mon Jun 13 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.0-1
+- Upgrade to nmstate-1.3.0-1
+
+* Thu May 05 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.0-0.alpha.20220505
+- Upgrade to nmstate-1.3.0.alpha.20220505
+
+* Thu Apr 07 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.0-0.alpha.20220407
+- Upgrade to nmstate-1.3.0.alpha.20220407
+
+* Thu Mar 10 2022 Gris Ge <fge@redhat.com> - 1.3.0-0.alpha.20220310
+Upgrade to nmstate-1.3.0-0.alpha.20220310
 
 * Mon Feb 14 2022 Gris Ge <fge@redhat.com> - 1.2.1-1
 - Upgrade to 1.2.1. RHBZ#1996618
