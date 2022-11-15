@@ -3,23 +3,21 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        2.0.0
-Release:        5%{?dist}
+Version:        2.1.4
+Release:        1%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
-Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
-Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
-Source2:        nmstate.gpg
-Source3:        nmstate-rust-vendor-%{version}.tar.xz
-Patch0:         BZ_2100471-ovs-dpdk-add-support-to-rx-queue-parameter.patch
+Source0:        https://github.com/nmstate/nmstate/releases/download/v%{version}/nmstate-%{version}.tar.gz
+Source1:        https://github.com/nmstate/nmstate/releases/download/v%{version}/nmstate-%{version}.tar.gz.asc
+Source2:        https://nmstate.io/nmstate.gpg
+Source3:        https://github.com/nmstate/nmstate/releases/download/v%{version}/nmstate-vendor-%{version}.tar.xz
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
 BuildRequires:  rust-toolset
 BuildRequires:  pkg-config
-Requires:       python3-setuptools
-Requires:       python3-%{libname} = %{?epoch:%{epoch}:}%{version}-%{release}
+BuildRequires:  systemd
 
 %description
 Nmstate is a library with an accompanying command line tool that manages host
@@ -28,44 +26,43 @@ needs to manage host networking through a northbound declarative API and multi
 provider support on the southbound.
 
 
-%package -n python3-%{libname}
-Summary:        nmstate Python 3 API library
-BuildArch:      noarch
-Requires:       NetworkManager-libnm >= 1:1.26.0
+%package libs
+Summary:        C binding of nmstate
 # Use Recommends for NetworkManager because only access to NM DBus is required,
 # but NM could be running on a different host
 Recommends:     NetworkManager
 # Avoid automatically generated profiles
 Recommends:     NetworkManager-config-server
-Recommends:     (nmstate-plugin-ovsdb if openvswitch)
+License:        ASL 2.0
+
+%package -n python3-%{libname}
+Summary:        nmstate Python 3 API library
+# Use Recommends for NetworkManager because only access to NM DBus is required,
+# but NM could be running on a different host
+Recommends:     NetworkManager
+# Avoid automatically generated profiles
+Recommends:     NetworkManager-config-server
 # Use Suggests for NetworkManager-ovs and NetworkManager-team since it is only
 # required for OVS and team support
 Suggests:       NetworkManager-ovs
 Suggests:       NetworkManager-team
 # FIXME: Once upstream included nispor into requirement.txt, remove below line
-Requires:       python3dist(nispor)
-
-%package -n nmstate-plugin-ovsdb
-Summary:        nmstate plugin for OVS database manipulation
-BuildArch:      noarch
-Requires:       python3-%{libname} = %{?epoch:%{epoch}:}%{version}-%{release}
-%if 0%{?rhel}
-# The python-openvswitch rpm package is not in the same repo with nmstate,
-# require only if openvswitch is installed.
-Requires:       (python3dist(ovs) if openvswitch)
-Recommends:     python3dist(ovs)
-%else
-Requires:       python3dist(ovs)
-%endif
-
-%package libs
-Summary:        C binding of nmstate
-License:        ASL 2.0
+Provides:       nmstate-plugin-ovsdb = %{version}-%{release}
+Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
+Obsoletes:      nmstate-plugin-ovsdb < 2.1-1
 
 %package devel
 Summary:        C binding development files of nmstate
 License:        ASL 2.0
 Requires:       nmstate-libs%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+
+%package static
+Summary:        Static development files for nmstate
+Group:          Development/Libraries
+Requires:       %{name}-devel%{?_isa} = %{version}-%{release}
+
+%description static
+Static C library bindings for nmstate.
 
 %description libs
 This package contains the C binding of nmstate.
@@ -77,18 +74,15 @@ This package contains the C binding development files of nmstate.
 %description -n python3-%{libname}
 This package contains the Python 3 library for Nmstate.
 
-%description -n nmstate-plugin-ovsdb
-This package contains the nmstate plugin for OVS database manipulation.
-
 %prep
 gpg2 --import --import-options import-export,import-minimal %{SOURCE2} > ./gpgkey-mantainers.gpg
 gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %setup -q
-%patch0 -p1
 
 pushd rust
 # Source3 is vendored dependencies
 %cargo_prep -V 3
+
 # The cargo_prep will create `.cargo/config` which take precedence over
 # `.cargo/config.toml` shipped by upstream which fix the SONAME of cdylib.
 # To workaround that, merge upstream rustflags into cargo_prep created one.
@@ -100,38 +94,41 @@ rm .cargo/config.toml
 popd
 
 %build
+pushd rust/src/python
 %py3_build
-
+popd
 pushd rust
-make
+%cargo_build
 popd
 
 %install
+env SKIP_PYTHON_INSTALL=1 \
+    PREFIX=%{_prefix} \
+    LIBDIR=%{_libdir} \
+    SYSCONFDIR=%{_sysconfdir} \
+    %make_install
+
+pushd rust/src/python
 %py3_install
-pushd rust
-env SKIP_PYTHON_INSTALL=1 PREFIX=%{_prefix} LIBDIR=%{_libdir} %make_install
 popd
+
 
 %files
 %doc README.md
 %doc examples/
+%{_mandir}/man8/nmstate.service.8*
 %{_mandir}/man8/nmstatectl.8*
 %{_mandir}/man8/nmstate-autoconf.8*
-%{python3_sitelib}/nmstatectl
 %{_bindir}/nmstatectl
 %{_bindir}/nmstate-autoconf
-%{_bindir}/nmstatectl-rust
+%{_unitdir}/nmstate.service
+%dir %{_sysconfdir}/%{name}
+%{_sysconfdir}/%{name}/README
 
 %files -n python3-%{libname}
 %license LICENSE
 %{python3_sitelib}/%{libname}
 %{python3_sitelib}/%{srcname}-*.egg-info/
-%exclude %{python3_sitelib}/%{libname}/plugins/nmstate_plugin_*
-%exclude %{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_*
-
-%files -n nmstate-plugin-ovsdb
-%{python3_sitelib}/%{libname}/plugins/nmstate_plugin_ovsdb*
-%{python3_sitelib}/%{libname}/plugins/__pycache__/nmstate_plugin_ovsdb*
 
 %files libs
 %license rust/LICENSE
@@ -143,6 +140,9 @@ popd
 %{_includedir}/nmstate.h
 %{_libdir}/pkgconfig/nmstate.pc
 
+%files static
+%{_libdir}/libnmstate.a
+
 %post libs
 /sbin/ldconfig
 
@@ -150,14 +150,41 @@ popd
 /sbin/ldconfig
 
 %changelog
-* Fri Jul 22 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.0.0-5
-- Fix missing %patchN macro. RHBZ#2100471
+* Mon Aug 15 2022 Gris Ge <fge@rehda.tcom> - 2.1.4-1
+- Upgrade to 2.1.4
 
-* Fri Jul 08 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.0.0-4
-- Support OVS rx_queue. RHBZ#2100471
+* Thu Jul 28 2022 Gris Ge <fge@redhat.com> - 2.1.3-1
+- Upgraded to 2.1.3
 
-* Wed Jun 15 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.0.0-3
-- Rebuild in order to fix errata product listing. RHBZ#2097241
+* Wed Jul 20 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.1.3-20220720.cf972e4d
+- Upgrade to nmstate-2.1.3-20220720.cf972e4d
+
+* Thu Jul 14 2022 Gris Ge <fge@redhat.com> - 2.1.3-20220714.81d80992
+- Upgrade to nmstate-2.1.3-20220714.81d80992
+
+* Thu Jun 30 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.1.2-1
+- Upgrade to 2.1.2
+
+* Mon Jun 13 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.1.1-1
+- Upgrade to 2.1.1
+
+* Thu Jun 02 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.1.1-0.alpha.20220602.5accbd1
+- Upgrade to nmstate-2.1.1-0.alpha.20220602.5accbd1
+
+* Thu May 19 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.1.1-0.alpha.20220519.437e4a9
+- Upgrade to nmstate-2.1.1-0.alpha.20220519.437e4a9
+
+* Fri Apr 22 2022 Gris Ge <fge@redhat.com> - 2.1.0-1
+- Upgrade to 2.1.0
+
+* Tue Apr 19 2022 Gris Ge <fge@redhat.com> - 2.1.0-0.alpha.20220419.d613311d
+- Upgrade to nmstate-2.1.0-0.alpha.20220419.d613311d
+
+* Thu Apr 07 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.1.0-0.alpha.20220407
+- Upgrade to nmstate-2.1.0-0.alpha.20220407
+
+* Fri Mar 11 2022 Gris Ge <fge@redhat.com> - 2.1.0-0.alpha.20220311.6f7c2be
+- Upgrade to nmstate-2.1.0-0.alpha.20220311.6f7c2be
 
 * Thu Feb 24 2022 Gris Ge <fge@redhat.com> - 2.0.0-2
 - Force python3-libnmstate and nmstate-plugin-ovsdb as noarch. RHBZ#1996575
