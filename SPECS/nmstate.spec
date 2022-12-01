@@ -3,15 +3,15 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        1.4.0
-Release:        0.alpha.20221017%{?dist}
+Version:        1.3.4
+Release:        0.alpha.20221118%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
-Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha-20221017.tar.gz
-Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha-20221017.tar.gz.asc
+Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha-20221118.tar.gz
+Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha-20221118.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
-Source3:        %{url}/releases/download/v%{version}/%{srcname}-vendor-%{version}-alpha-20221017.tar.xz
+Source3:        %{url}/releases/download/v%{version}/%{srcname}-vendor-%{version}-alpha-20221118.tar.xz
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -146,11 +146,11 @@ popd
 /sbin/ldconfig
 
 %changelog
-* Mon Oct 17 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.4.0.alpha.20221017
-- Upgrade to nmstate-1.4.0.alpha.20221017
+* Fri Nov 18 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.4.alpha.20221118
+- Upgrade to nmstate-1.3.4.alpha.20221118
 
-* Thu Oct 14 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.4.0.alpha.20221013
-- Upgrade to nmstate-1.4.0.alpha.20221013
+* Mon Oct 24 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.4.alpha.20221024
+- Undo the branching misdone by Fernando.
 
 * Mon Aug 15 2022 Gris Ge <fge@redhat.com> - 1.3.3-1
 - Upgrade to nmstate-1.3.3
