@@ -4,14 +4,16 @@
 
 Name:           nmstate
 Version:        1.4.0
-Release:        0.alpha.20221201%{?dist}
+Release:        1%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
-Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha-20221201.tar.gz
-Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}-alpha-20221201.tar.gz.asc
+Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz
+Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
-Source3:        %{url}/releases/download/v%{version}/%{srcname}-vendor-%{version}-alpha-20221201.tar.xz
+Source3:        %{url}/releases/download/v%{version}/%{srcname}-vendor-%{version}.tar.xz
+# Patches 0X are reserved to downstream only
+Patch0:         BZ_2132570-nm-reverse-IPv6-order-before-adding-them-to-setting.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -146,6 +148,9 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Wed Dec 14 2022 Gris Ge <fge@redhat.com> - 1.4.0-1
+- Upgrade to nmstate-1.4.0
+
 * Thu Dec 01 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.4.0.alpha.20221201
 - Upgrade to nmstate-1.4.0.alpha.20221201
 
