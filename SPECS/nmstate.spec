@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        1.3.3
-Release:        1%{?dist}
+Release:        4%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -12,6 +12,12 @@ Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.g
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
 Source3:        %{url}/releases/download/v%{version}/%{srcname}-vendor-%{version}.tar.xz
+Patch0:         BZ_2149048-nm-revert-IPv6-order-before-adding-them-to-setting.patch
+# Patches 0X are reserved for downstream only patches
+Patch10:        BZ_2139698-nm-sriov-Do-not-touch-SR-IOV-if-not-desired.patch
+Patch11:        BZ_2128555-ip-allow-extra-IP-address-found-in-verification-stag.patch
+Patch12:        BZ_2149048-ip-Preserve-the-IP-address-order-when-applying.patch
+Patch13:        BZ_2150705-nm-fix-activation-retry.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -146,6 +152,16 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Tue Dec 06 2022 Gris Ge <fge@redhat.com> - 1.3.3-4
+- Fix activation retry. RHBZ#2150705
+
+* Tue Nov 29 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.3-3
+- Revert IPv6 addresses order before adding them to IP setting. RHBZ#2149048
+
+* Sat Nov 12 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.3-2
+- Do not remove SR-IOV that is not in desired state. RHBZ#2139698
+- Allow extra IP addresses found in verification stage. RHBZ#2128555
+
 * Mon Aug 15 2022 Gris Ge <fge@redhat.com> - 1.3.3-1
 - Upgrade to nmstate-1.3.3
 
