@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        2.1.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -12,6 +12,7 @@ Source0:        https://github.com/nmstate/nmstate/releases/download/v%{version}
 Source1:        https://github.com/nmstate/nmstate/releases/download/v%{version}/nmstate-%{version}.tar.gz.asc
 Source2:        https://nmstate.io/nmstate.gpg
 Source3:        https://github.com/nmstate/nmstate/releases/download/v%{version}/nmstate-vendor-%{version}.tar.xz
+Patch0:         BZ-2148394_nm-Fix-moving-bridge-port-to-bond.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -78,6 +79,7 @@ This package contains the Python 3 library for Nmstate.
 gpg2 --import --import-options import-export,import-minimal %{SOURCE2} > ./gpgkey-mantainers.gpg
 gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
 %setup -q
+%patch0 -p1
 
 pushd rust
 # Source3 is vendored dependencies
@@ -150,6 +152,9 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Sat Nov 26 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 2.1.4-2
+- Fix moving bridge port to bond. RHBZ#2148394
+
 * Mon Aug 15 2022 Gris Ge <fge@rehda.tcom> - 2.1.4-1
 - Upgrade to 2.1.4
 
