@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        1.4.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -14,6 +14,7 @@ Source2:        https://www.nmstate.io/nmstate.gpg
 Source3:        %{url}/releases/download/v%{version}/%{srcname}-vendor-%{version}.tar.xz
 # Patches 0X are reserved to downstream only
 Patch0:         BZ_2132570-nm-reverse-IPv6-order-before-adding-them-to-setting.patch
+Patch11:        Enable_clib_yml_api.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -148,6 +149,9 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Wed Feb 22 2023 Gris Ge <fge@redhat.com> - 1.4.2-2
+- Enable YAML API in rust clib.
+
 * Sat Feb 18 2023 Gris Ge <fge@redhat.com> - 1.4.2-1
 - Upgrade to nmstate 1.4.2
 
