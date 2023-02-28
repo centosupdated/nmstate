@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        1.4.2
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -16,6 +16,7 @@ Source3:        %{url}/releases/download/v%{version}/%{srcname}-vendor-%{version
 Patch0:         BZ_2132570-nm-reverse-IPv6-order-before-adding-them-to-setting.patch
 Patch11:        Enable_clib_yml_api.patch
 Patch12:        BZ_2160416-fix-SRIOV.patch
+Patch13:        BZ_2160416-Ignore-error-when-creating-profile-if-not-desired.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -150,6 +151,9 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Mon Feb 27 2023 Gris Ge <fge@redhat.com> - 1.4.2-4
+- Ignore undesired iface config. RHBZ#2160416
+
 * Thu Feb 23 2023 Gris Ge <fge@redhat.com> - 1.4.2-3
 - Additional patch for SR-IOV. RHBZ#2160416
 
