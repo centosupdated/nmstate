@@ -3,8 +3,8 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        1.3.3
-Release:        1%{?dist}
+Version:        1.4.2
+Release:        4%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -12,6 +12,11 @@ Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.g
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://www.nmstate.io/nmstate.gpg
 Source3:        %{url}/releases/download/v%{version}/%{srcname}-vendor-%{version}.tar.xz
+# Patches 0X are reserved to downstream only
+Patch0:         BZ_2132570-nm-reverse-IPv6-order-before-adding-them-to-setting.patch
+Patch11:        Enable_clib_yml_api.patch
+Patch12:        BZ_2160416-fix-SRIOV.patch
+Patch13:        BZ_2160416-Ignore-error-when-creating-profile-if-not-desired.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -146,6 +151,33 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Mon Feb 27 2023 Gris Ge <fge@redhat.com> - 1.4.2-4
+- Ignore undesired iface config. RHBZ#2160416
+
+* Thu Feb 23 2023 Gris Ge <fge@redhat.com> - 1.4.2-3
+- Additional patch for SR-IOV. RHBZ#2160416
+
+* Wed Feb 22 2023 Gris Ge <fge@redhat.com> - 1.4.2-2
+- Enable YAML API in rust clib.
+
+* Sat Feb 18 2023 Gris Ge <fge@redhat.com> - 1.4.2-1
+- Upgrade to nmstate 1.4.2
+
+* Mon Jan 09 2023 Gris Ge <fge@redhat.com> - 1.4.1-1
+- Upgrade to nmstate-1.4.1
+
+* Wed Dec 14 2022 Gris Ge <fge@redhat.com> - 1.4.0-1
+- Upgrade to nmstate-1.4.0
+
+* Thu Dec 01 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.4.0.alpha.20221201
+- Upgrade to nmstate-1.4.0.alpha.20221201
+
+* Fri Nov 18 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.4.alpha.20221118
+- Upgrade to nmstate-1.3.4.alpha.20221118
+
+* Mon Oct 24 2022 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.3.4.alpha.20221024
+- Undo the branching misdone by Fernando.
+
 * Mon Aug 15 2022 Gris Ge <fge@redhat.com> - 1.3.3-1
 - Upgrade to nmstate-1.3.3
 
