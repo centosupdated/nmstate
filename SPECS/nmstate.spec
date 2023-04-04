@@ -4,7 +4,7 @@
 
 Name:           nmstate
 Version:        1.3.3
-Release:        4%{?dist}
+Release:        8%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -18,6 +18,10 @@ Patch10:        BZ_2139698-nm-sriov-Do-not-touch-SR-IOV-if-not-desired.patch
 Patch11:        BZ_2128555-ip-allow-extra-IP-address-found-in-verification-stag.patch
 Patch12:        BZ_2149048-ip-Preserve-the-IP-address-order-when-applying.patch
 Patch13:        BZ_2150705-nm-fix-activation-retry.patch
+Patch14:        BZ_2169642-Fix-sriov.patch
+Patch15:        BZ_2170078-Introduce-wait-ip.patch
+Patch16:        BZ_2169642-Fix-SRIOV-2.patch
+Patch17:        BZ_2169642-Ignore-error-when-creating-profile-if-not-desired.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -152,6 +156,18 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Mon Feb 27 2023 Gris Ge <fge@redhat.com> - 1.3.3-8
+- Ignore error in undesired iface. RHBZ#2169642
+
+* Thu Feb 23 2023 Gris Ge <fge@redhat.com> - 1.3.3-7
+- New patch for fixing SR-IOV. RHBZ#2169642
+
+* Thu Feb 16 2023 Gris Ge <fge@redhat.com> - 1.3.3-6
+- Add Interface wait-ip support. RHBZ#2170078
+
+* Wed Feb 15 2023 Gris Ge <fge@redhat.com> - 1.3.3-5
+- Fix SR-IOV creating VF with IP stack disabled. RHBZ#2169642
+
 * Tue Dec 06 2022 Gris Ge <fge@redhat.com> - 1.3.3-4
 - Fix activation retry. RHBZ#2150705
 
