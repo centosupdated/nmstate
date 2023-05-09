@@ -3,8 +3,8 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        2.2.7
-Release:        1%{?dist}
+Version:        2.2.10
+Release:        2%{?dist}
 Summary:        Declarative network manager API
 License:        LGPLv2+
 URL:            https://github.com/%{srcname}/%{srcname}
@@ -12,6 +12,8 @@ Source0:        https://github.com/nmstate/nmstate/releases/download/v%{version}
 Source1:        https://github.com/nmstate/nmstate/releases/download/v%{version}/nmstate-%{version}.tar.gz.asc
 Source2:        https://nmstate.io/nmstate.gpg
 Source3:        https://github.com/nmstate/nmstate/releases/download/v%{version}/nmstate-vendor-%{version}.tar.xz
+Patch1:         0001-cli-Do-nothing-for-persist-nic-names-when-got-net.if.patch
+Patch2:         0002-Fix-error-when-DHCP-with-auto-IP-address-on-STP-enabled.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  gnupg2
@@ -150,6 +152,15 @@ popd
 /sbin/ldconfig
 
 %changelog
+* Tue Apr 25 2023 Gris Ge <fge@redhat.com> - 2.2.10-2
+- Fix error when DHCP enabled with auto ip on STP bridge. RHBZ#2180508
+
+* Mon Apr 24 2023 Gris Ge <fge@redhat.com> - 2.2.10-1
+- Upgrade to 2.2.10. RHBZ#2180508
+
+* Thu Mar 30 2023 Gris Ge <fge@redhat.com> - 2.2.9-1
+- Upgrade to 2.2.9. RHBZ#2180508
+
 * Fri Feb 17 2023 Gris Ge <fge@redhat.com> - 2.2.7-1
 - Upgrade to 2.2.7
 
