@@ -1,7 +1,7 @@
-From 08bf57af942e31a30f7f2c99c6238a3b662cc450 Mon Sep 17 00:00:00 2001
+From 248cd0bff6e3d030ee72b62a8a8b0e37e9f2ef80 Mon Sep 17 00:00:00 2001
 From: Fernando Fernandez Mancera <ffmancera@riseup.net>
-Date: Tue, 29 Nov 2022 22:53:53 +0100
-Subject: [PATCH] nm: revert IPv6 order before adding them to setting
+Date: Tue, 29 Nov 2022 23:56:13 +0100
+Subject: [PATCH] nm: reverse IPv6 order before adding them to setting
 
 This is a downstream patch that needs to be applied before any other
 patch. Please check:
@@ -14,10 +14,10 @@ Signed-off-by: Fernando Fernandez Mancera <ffmancera@riseup.net>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/libnmstate/nm/ipv6.py b/libnmstate/nm/ipv6.py
-index 71a80823..27ecf150 100644
+index 8e01fd70..7eb3196c 100644
 --- a/libnmstate/nm/ipv6.py
 +++ b/libnmstate/nm/ipv6.py
-@@ -174,7 +174,7 @@ def _set_dynamic(setting_ip, is_dhcp, is_autoconf):
+@@ -157,7 +157,7 @@ def _set_dynamic(setting_ip, is_dhcp, is_autoconf):
  
  
  def _set_static(setting_ip, ip_addresses):

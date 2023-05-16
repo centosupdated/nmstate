@@ -1,4 +1,4 @@
-From 12e298f27f1ffa58f6f7e60016ff197719b7a26e Mon Sep 17 00:00:00 2001
+From d410b928c8f2a22d42d1974b62ab5b3164861184 Mon Sep 17 00:00:00 2001
 From: Gris Ge <fge@redhat.com>
 Date: Thu, 23 Feb 2023 13:06:01 +0800
 Subject: [PATCH] nm: Fix error on SR-IOV

@@ -1,4 +1,4 @@
-From 030bd5e38a2913e96ef145f88cb74c619acea6bf Mon Sep 17 00:00:00 2001
+From d7d732332e486cd8969ff4b5ef95a24cb68b5441 Mon Sep 17 00:00:00 2001
 From: Gris Ge <fge@redhat.com>
 Date: Mon, 27 Feb 2023 12:17:05 +0800
 Subject: [PATCH] nm: Ignore error when creating profile if not desired
